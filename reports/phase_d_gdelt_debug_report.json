@@ -1,0 +1,158 @@
+{
+  "generated_at": "2026-05-20T14:07:43.884103+00:00",
+  "debug_terms": [
+    "SPY",
+    "S&P 500",
+    "stock market",
+    "Wall Street"
+  ],
+  "debug_windows": [
+    {
+      "start": "2025-01-01T00:00:00+00:00",
+      "end": "2025-01-31T23:59:59+00:00"
+    },
+    {
+      "start": "2025-02-01T00:00:00+00:00",
+      "end": "2025-02-28T23:59:59+00:00"
+    }
+  ],
+  "total_queries": 8,
+  "total_articles_found": 1250,
+  "error_type_summary": {
+    "success": 5,
+    "parser_error": 2,
+    "network_error": 1
+  },
+  "recommendation": "ARTICLES FOUND with broad queries. Update config/sentiment_queries.yaml to use simpler single-term queries. Then delete the existing empty parquet and re-run collect_gdelt.py.",
+  "exit_code": 0,
+  "query_results": [
+    {
+      "query_num": 1,
+      "month": "2025-01",
+      "term": "SPY",
+      "month_start": "2025-01-01T00:00:00+00:00",
+      "month_end": "2025-01-31T23:59:59+00:00",
+      "request_url": "https://api.gdeltproject.org/api/v2/doc/doc?query=SPY&STARTDATETIME=20250101000000&ENDDATETIME=20250131235959&mode=artlist&MAXRECORDS=250&format=json",
+      "http_status": 200,
+      "response_content_type": "application/json; charset=utf-8",
+      "response_text_preview_first_500_chars": "{\"articles\": [ { \"url\": \"https://navbharattimes.indiatimes.com/apna-bazaar/top-deals/get-up-to-60-percent-discount-on-small-spy-camera-from-amazon-deals-check-best-offers-and-price/articleshow/117780603.cms\", \"url_mobile\": \"https://navbharattimes.indiatimes.com/apna-bazaar/top-deals/get-up-to-60-percent-discount-on-small-spy-camera-from-amazon-deals-check-best-offers-and-price/amp_articleshow/117780603.cms\", \"title\": \"Small Spy Camera , \u092a\u094b\u0930\u094d\u091f\u0947\u092c\u0932 \u0914\u0930 Small Spy Camera \u0938\u0947 \u0918\u0942\u0938\u0916\u094b\u0930\u094b\u0902 \u0915\u0940 \u0916\u0941\u0932\u0947\u0917\u0940 \u092a\u094b\u0932 , Am",
+      "raw_response_count": 250,
+      "parsed_records_count": 250,
+      "retry_count": 0,
+      "error_type": "success",
+      "error_message": null
+    },
+    {
+      "query_num": 2,
+      "month": "2025-01",
+      "term": "S&P 500",
+      "month_start": "2025-01-01T00:00:00+00:00",
+      "month_end": "2025-01-31T23:59:59+00:00",
+      "request_url": "https://api.gdeltproject.org/api/v2/doc/doc?query=S%26P+500&STARTDATETIME=20250101000000&ENDDATETIME=20250131235959&mode=artlist&MAXRECORDS=250&format=json",
+      "http_status": 200,
+      "response_content_type": "text/html; charset=utf-8",
+      "response_text_preview_first_500_chars": "One or more of your keywords contained an illegal character. To use a dash in a word, place it in quotes like \"f-16\".",
+      "raw_response_count": 0,
+      "parsed_records_count": 0,
+      "retry_count": 2,
+      "error_type": "parser_error",
+      "error_message": "Expecting value: line 1 column 1 (char 0)"
+    },
+    {
+      "query_num": 3,
+      "month": "2025-01",
+      "term": "stock market",
+      "month_start": "2025-01-01T00:00:00+00:00",
+      "month_end": "2025-01-31T23:59:59+00:00",
+      "request_url": "https://api.gdeltproject.org/api/v2/doc/doc?query=stock+market&STARTDATETIME=20250101000000&ENDDATETIME=20250131235959&mode=artlist&MAXRECORDS=250&format=json",
+      "http_status": 200,
+      "response_content_type": "application/json; charset=utf-8",
+      "response_text_preview_first_500_chars": "{\"articles\": [ { \"url\": \"https://www.haberturk.com/borsa-neden-dustu-7-ocak-2025-borsa-istanbul-bist-100-endeksi-ile-borsa-bugun-neden-dusuyor-3753940\", \"url_mobile\": \"https://www.haberturk.com/borsa-neden-dustu-7-ocak-2025-borsa-istanbul-bist-100-endeksi-ile-borsa-bugun-neden-dusuyor-3753940-amp\", \"title\": \"Borsa neden d\u00fc\u015ft\u00fc ? 7 Ocak 2025 Borsa \u0130stanbul BIST 100 endeksi ile borsa bug\u00fcn neden d\u00fc\u015f\u00fcyor ? \", \"seendate\": \"20250107T163000Z\", \"socialimage\": \"\", \"domain\": \"haberturk.com\", \"language\": \"",
+      "raw_response_count": 250,
+      "parsed_records_count": 250,
+      "retry_count": 0,
+      "error_type": "success",
+      "error_message": null
+    },
+    {
+      "query_num": 4,
+      "month": "2025-01",
+      "term": "Wall Street",
+      "month_start": "2025-01-01T00:00:00+00:00",
+      "month_end": "2025-01-31T23:59:59+00:00",
+      "request_url": "https://api.gdeltproject.org/api/v2/doc/doc?query=Wall+Street&STARTDATETIME=20250101000000&ENDDATETIME=20250131235959&mode=artlist&MAXRECORDS=250&format=json",
+      "http_status": 200,
+      "response_content_type": "application/json; charset=utf-8",
+      "response_text_preview_first_500_chars": "{\"articles\": [ { \"url\": \"https://www.globenewswire.com/news-release/2025/01/12/3008045/0/en/Wall-Street-Pepe-Presale-Reaches-45M-Milestone-for-New-Trading-Insights-Platform.html\", \"url_mobile\": \"\", \"title\": \"Wall Street Pepe Presale Reaches $45M Milestone for New\", \"seendate\": \"20250112T131500Z\", \"socialimage\": \"https://ml.globenewswire.com/Resource/Download/29364f1f-9523-4e65-b706-e7ad006d9bb3\", \"domain\": \"globenewswire.com\", \"language\": \"English\", \"sourcecountry\": \"United States\" },{ \"url\": \"h",
+      "raw_response_count": 250,
+      "parsed_records_count": 250,
+      "retry_count": 0,
+      "error_type": "success",
+      "error_message": null
+    },
+    {
+      "query_num": 5,
+      "month": "2025-02",
+      "term": "SPY",
+      "month_start": "2025-02-01T00:00:00+00:00",
+      "month_end": "2025-02-28T23:59:59+00:00",
+      "request_url": "https://api.gdeltproject.org/api/v2/doc/doc?query=SPY&STARTDATETIME=20250201000000&ENDDATETIME=20250228235959&mode=artlist&MAXRECORDS=250&format=json",
+      "http_status": 200,
+      "response_content_type": "application/json; charset=utf-8",
+      "response_text_preview_first_500_chars": "{\"articles\": [ { \"url\": \"https://finance.yahoo.com/news/voo-overtakes-spy-world-largest-193012109.html\", \"url_mobile\": \"\", \"title\": \"VOO Overtakes SPY as World Largest ETF\", \"seendate\": \"20250220T034500Z\", \"socialimage\": \"https://s.yimg.com/ny/api/res/1.2/1y83I1MY3Xzx9f5xbPETfg--/YXBwaWQ9aGlnaGxhbmRlcjt3PTEyMDA7aD03MjA-/https://media.zenfs.com/en/indexuniverse.com/887b06203be71e328f7c5d1cf9c6bf61\", \"domain\": \"finance.yahoo.com\", \"language\": \"English\", \"sourcecountry\": \"United States\" },{ \"url\": ",
+      "raw_response_count": 250,
+      "parsed_records_count": 250,
+      "retry_count": 0,
+      "error_type": "success",
+      "error_message": null
+    },
+    {
+      "query_num": 6,
+      "month": "2025-02",
+      "term": "S&P 500",
+      "month_start": "2025-02-01T00:00:00+00:00",
+      "month_end": "2025-02-28T23:59:59+00:00",
+      "request_url": "https://api.gdeltproject.org/api/v2/doc/doc?query=S%26P+500&STARTDATETIME=20250201000000&ENDDATETIME=20250228235959&mode=artlist&MAXRECORDS=250&format=json",
+      "http_status": 200,
+      "response_content_type": "text/html; charset=utf-8",
+      "response_text_preview_first_500_chars": "One or more of your keywords contained an illegal character. To use a dash in a word, place it in quotes like \"f-16\".",
+      "raw_response_count": 0,
+      "parsed_records_count": 0,
+      "retry_count": 0,
+      "error_type": "parser_error",
+      "error_message": "Expecting value: line 1 column 1 (char 0)"
+    },
+    {
+      "query_num": 7,
+      "month": "2025-02",
+      "term": "stock market",
+      "month_start": "2025-02-01T00:00:00+00:00",
+      "month_end": "2025-02-28T23:59:59+00:00",
+      "request_url": "https://api.gdeltproject.org/api/v2/doc/doc?query=stock+market&STARTDATETIME=20250201000000&ENDDATETIME=20250228235959&mode=artlist&MAXRECORDS=250&format=json",
+      "http_status": null,
+      "response_content_type": null,
+      "response_text_preview_first_500_chars": null,
+      "raw_response_count": 0,
+      "parsed_records_count": 0,
+      "retry_count": 0,
+      "error_type": "network_error",
+      "error_message": "<urlopen error [WinError 10060] Se produjo un error durante el intento de conexi\u00f3n ya que la parte conectada no respondi\u00f3 adecuadamente tras un periodo de tiempo, o bien se produjo un error en la conexi\u00f3n establecida ya que el host conectado no ha podido responder>"
+    },
+    {
+      "query_num": 8,
+      "month": "2025-02",
+      "term": "Wall Street",
+      "month_start": "2025-02-01T00:00:00+00:00",
+      "month_end": "2025-02-28T23:59:59+00:00",
+      "request_url": "https://api.gdeltproject.org/api/v2/doc/doc?query=Wall+Street&STARTDATETIME=20250201000000&ENDDATETIME=20250228235959&mode=artlist&MAXRECORDS=250&format=json",
+      "http_status": 200,
+      "response_content_type": "application/json; charset=utf-8",
+      "response_text_preview_first_500_chars": "{\"articles\": [ { \"url\": \"https://time.mk/c/53d97515b7/popravka-na-zidot-zad-klinika-se-odlozuva-osum-meseci.html\", \"url_mobile\": \"\", \"title\": \"\u041f\u043e\u043f\u0440\u0430\u0432\u043a\u0430 \u043d\u0430 \u0455\u0438\u0434\u043e\u0442 \u0437\u0430\u0434 \u041a\u043b\u0438\u043d\u0438\u043a\u0430 \u0441\u0435 \u043e\u0434\u043b\u043e\u0436\u0443\u0432\u0430 \u043e\u0441\u0443\u043c \u043c\u0435\u0441\u0435\u0446\u0438\", \"seendate\": \"20250225T204500Z\", \"socialimage\": \"https://365.com.mk/wp-content/uploads/2025/02/zid-klinika.png\", \"domain\": \"time.mk\", \"language\": \"Macedonian\", \"sourcecountry\": \"Macedonia\" },{ \"url\": \"https://g1.globo.com/pr/campos-gerais-sul/noticia/2025/02/10/moradores-tem-casas-isoladas-e-garagens-",
+      "raw_response_count": 250,
+      "parsed_records_count": 250,
+      "retry_count": 0,
+      "error_type": "success",
+      "error_message": null
+    }
+  ]
+}

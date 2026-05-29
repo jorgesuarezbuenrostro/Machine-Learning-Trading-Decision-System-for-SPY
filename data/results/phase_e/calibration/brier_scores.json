@@ -1,0 +1,9 @@
+{
+  "model": "logistic_regression",
+  "feature_set": "technical",
+  "brier_score_raw": 0.25221577894844743,
+  "brier_score_calibrated": 0.2542427274624827,
+  "ece_raw": 0.03695673003026416,
+  "ece_calibrated": 0.032671806808821854,
+  "n_predictions": 745
+}

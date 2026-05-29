@@ -1,0 +1,49 @@
+_phase: E3
+
+# ---------------------------------------------------------------------------
+# Logistic Regression with elastic-net penalty  — 3 × 5 = 15 combinations
+# ---------------------------------------------------------------------------
+logistic_regression:
+  model_class: sklearn.linear_model.LogisticRegression
+  fixed_params:
+    solver: saga
+    max_iter: 1000
+    class_weight: balanced
+    random_state: 2026
+    penalty: elasticnet
+    n_jobs: 1
+  param_grid:
+    C: [0.01, 0.1, 1.0]
+    l1_ratio: [0.0, 0.25, 0.5, 0.75, 1.0]
+  # Total combinations: 3 × 5 = 15
+
+# ---------------------------------------------------------------------------
+# Random Forest  — 2 × 3 × 3 = 18 combinations
+# ---------------------------------------------------------------------------
+random_forest:
+  model_class: sklearn.ensemble.RandomForestClassifier
+  fixed_params:
+    class_weight: balanced
+    random_state: 2026
+    n_jobs: 1
+  param_grid:
+    n_estimators: [100, 200]
+    max_depth: [null, 5, 10]
+    min_samples_leaf: [1, 5, 20]
+  # Total combinations: 2 × 3 × 3 = 18
+
+# ---------------------------------------------------------------------------
+# LightGBM  — 2 × 3 × 4 = 24 combinations
+# ---------------------------------------------------------------------------
+lightgbm:
+  model_class: lightgbm.LGBMClassifier
+  fixed_params:
+    class_weight: balanced
+    random_state: 2026
+    n_jobs: 1
+    verbose: -1
+  param_grid:
+    n_estimators: [100, 200]
+    num_leaves: [15, 31, 63]
+    learning_rate: [0.01, 0.05, 0.1, 0.2]
+  # Total combinations: 2 × 3 × 4 = 24

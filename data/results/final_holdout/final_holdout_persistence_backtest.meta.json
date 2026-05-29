@@ -1,0 +1,9 @@
+{
+  "label": "persistence_null",
+  "period_start": "2025-10-01",
+  "period_end": "2026-03-27",
+  "n_days": 123,
+  "run_hash": "3582cdc3de09e1e5",
+  "roundtrip_bps": 10.0,
+  "initial_capital": 1.0
+}

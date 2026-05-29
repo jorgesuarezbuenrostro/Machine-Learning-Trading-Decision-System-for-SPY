@@ -1,0 +1,9 @@
+{
+  "label": "technical_macro_regime_v3__logistic_regression_10.0bps",
+  "period_start": "2004-12-15",
+  "period_end": "2016-12-27",
+  "n_days": 2590,
+  "run_hash": "600e13528d0af7dc",
+  "roundtrip_bps": 10.0,
+  "initial_capital": 1.0
+}

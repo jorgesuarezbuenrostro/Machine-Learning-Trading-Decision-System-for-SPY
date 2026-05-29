@@ -1,0 +1,60 @@
+_generated_at: '2026-05-22T17:00:24+00:00'
+_generated_by: scripts/generate_experiment_matrix_v3.py
+_do_not_edit_manually: true
+_sentiment_approved: false
+_version: v3
+_git_sha: 3b8fc85
+_matrix_hash: 260a19d60b722423
+_active_headline_cells: 8
+cells:
+- cell_id: H1
+  cell_type: headline
+  feature_set: technical_v3
+  model: logistic_regression
+  status: active
+- cell_id: H2
+  cell_type: headline
+  feature_set: technical_v3
+  model: random_forest
+  status: active
+- cell_id: H3
+  cell_type: headline
+  feature_set: technical_v3
+  model: lightgbm
+  status: active
+- cell_id: H4
+  cell_type: headline
+  feature_set: technical_macro_regime_v3
+  model: logistic_regression
+  status: active
+- cell_id: H5
+  cell_type: headline
+  feature_set: technical_macro_regime_v3
+  model: random_forest
+  status: active
+- cell_id: H6
+  cell_type: headline
+  feature_set: technical_macro_regime_v3
+  model: lightgbm
+  status: active
+- cell_id: H7
+  cell_type: headline
+  feature_set: n/a
+  model: persistence_null
+  status: active
+- cell_id: H8
+  cell_type: headline
+  feature_set: n/a
+  model: turnover_matched_random_null
+  status: active
+ablations:
+- cell_id: A3
+  ablation_type: fixed_vs_cost_aware_threshold
+  description: Fixed 0.5 threshold vs cost-aware threshold tuned at 10 bps
+  depends_on: best_headline_cell
+  status: pending_winner_selection
+- cell_id: A4
+  ablation_type: raw_vs_isotonic_calibration
+  description: Raw probabilities vs cross-fitted isotonic recalibration
+  depends_on: best_headline_cell
+  status: pending_winner_selection

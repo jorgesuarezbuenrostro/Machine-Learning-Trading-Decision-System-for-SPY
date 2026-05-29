@@ -1,0 +1,11 @@
+ci_lower_at_10bps: -5.833613510824519
+delta_sharpe_at_10bps: 1.162672483604321
+deployment_status: diagnostic_challenger_only
+evaluation_cost_bps: 10
+feature_set: technical
+model_type: logistic_regression
+persistence_null_runs_in_benchmark_only_audit: true
+phase_f_holdout_mode: holdout_evaluation
+random_null_percentile: 99.94
+selected_model_id: H1
+winner_selected_before_holdout: true

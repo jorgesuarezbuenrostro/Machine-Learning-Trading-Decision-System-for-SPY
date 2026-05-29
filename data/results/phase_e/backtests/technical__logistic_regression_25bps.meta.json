@@ -1,0 +1,9 @@
+{
+  "label": "technical__logistic_regression_25.0bps",
+  "period_start": "2022-04-18",
+  "period_end": "2025-09-25",
+  "n_days": 744,
+  "run_hash": "7a0a0216849799c9",
+  "roundtrip_bps": 25.0,
+  "initial_capital": 1.0
+}

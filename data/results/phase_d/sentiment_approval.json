@@ -1,0 +1,135 @@
+{
+  "approved": false,
+  "decision_reason": "3 hard fail(s): ['trading_day_coverage_70pct', 'holdout_access_log_unchanged', 'holdout_access_log_check']",
+  "timestamp": "2026-05-22T16:44:35.241301+00:00",
+  "checks": [
+    {
+      "check": "gdelt_coverage_80pct",
+      "status": "PASS",
+      "detail": "covered 63/66 months (95.5%)"
+    },
+    {
+      "check": "trading_day_coverage_70pct",
+      "status": "FAIL",
+      "detail": "969/1385 trading days covered (70.0%)"
+    },
+    {
+      "check": "finbert_completion_98pct",
+      "status": "PASS",
+      "detail": "10403/10403 articles scored (100.0%)"
+    },
+    {
+      "check": "non_empty_text_95pct",
+      "status": "PASS",
+      "detail": "100.0% non-empty titles (pass)"
+    },
+    {
+      "check": "leakage_17_checks_pass",
+      "status": "WARN",
+      "detail": "Data pipeline not yet run \u2014 run full pipeline to evaluate"
+    },
+    {
+      "check": "no_pearson_hard_fail",
+      "status": "WARN",
+      "detail": "Data pipeline not yet run \u2014 run full pipeline to evaluate"
+    },
+    {
+      "check": "feature_panel_join_loss_2pct",
+      "status": "WARN",
+      "detail": "Data pipeline not yet run \u2014 run full pipeline to evaluate"
+    },
+    {
+      "check": "holdout_access_log_unchanged",
+      "status": "FAIL",
+      "detail": "Holdout accessed 1 time(s) \u2014 must remain untouched"
+    }
+  ],
+  "leakage_checks": [
+    {
+      "check": "compute_time_lag_contract_check",
+      "status": "WARN",
+      "detail": "Deferred \u2014 requires full pipeline run"
+    },
+    {
+      "check": "source_timestamp_rule_check",
+      "status": "WARN",
+      "detail": "Deferred \u2014 requires full pipeline run"
+    },
+    {
+      "check": "market_calendar_cutoff_check",
+      "status": "PASS",
+      "detail": "Market calendar from mcal, no hardcoded 16:00"
+    },
+    {
+      "check": "utc_to_et_conversion_check",
+      "status": "PASS",
+      "detail": "UTC\u2192ET conversion and NYSE calendar present in clean.py"
+    },
+    {
+      "check": "future_invariance_check",
+      "status": "WARN",
+      "detail": "Deferred \u2014 requires full pipeline run"
+    },
+    {
+      "check": "no_negative_shift_check",
+      "status": "PASS",
+      "detail": "No negative shifts in features/"
+    },
+    {
+      "check": "no_same_day_post_close_news_check",
+      "status": "WARN",
+      "detail": "Deferred \u2014 requires full pipeline run"
+    },
+    {
+      "check": "target_correlation_pearson_check",
+      "status": "WARN",
+      "detail": "Deferred \u2014 requires full pipeline run"
+    },
+    {
+      "check": "target_correlation_spearman_report",
+      "status": "WARN",
+      "detail": "Deferred \u2014 requires full pipeline run"
+    },
+    {
+      "check": "missingness_threshold_check",
+      "status": "WARN",
+      "detail": "Deferred \u2014 requires full pipeline run"
+    },
+    {
+      "check": "rolling_window_min_periods_check",
+      "status": "WARN",
+      "detail": "Deferred \u2014 requires full pipeline run"
+    },
+    {
+      "check": "interaction_nan_propagation_check",
+      "status": "WARN",
+      "detail": "Deferred \u2014 requires full pipeline run"
+    },
+    {
+      "check": "no_target_loaded_in_sentiment_pipeline_check",
+      "status": "PASS",
+      "detail": "No target references in sentiment pipeline"
+    },
+    {
+      "check": "no_returns_loaded_in_sentiment_pipeline_check",
+      "status": "PASS",
+      "detail": "No returns references in sentiment pipeline"
+    },
+    {
+      "check": "feature_registry_hash_check",
+      "status": "PASS",
+      "detail": "Registry hash verified"
+    },
+    {
+      "check": "holdout_access_log_check",
+      "status": "FAIL",
+      "detail": "Holdout accessed 1 time(s) \u2014 must remain untouched"
+    },
+    {
+      "check": "feature_panel_join_loss_check",
+      "status": "WARN",
+      "detail": "Deferred \u2014 requires full pipeline run"
+    }
+  ],
+  "notes": "WARN status on data-dependent checks means pipeline has not been run. Re-run after: collect_gdelt.py, build_clean_sentiment_articles.py, score_finbert.py, score_lm.py, build_daily_sentiment.py, build_features.py --include-sentiment finbert."
+}

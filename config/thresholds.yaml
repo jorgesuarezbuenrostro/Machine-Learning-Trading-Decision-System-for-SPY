@@ -1,0 +1,3 @@
+threshold_grid: [0.50, 0.525, 0.55, 0.575, 0.60]
+threshold_tuning_cost_bps: 10
+epsilon_sharpe_tie: 0.02

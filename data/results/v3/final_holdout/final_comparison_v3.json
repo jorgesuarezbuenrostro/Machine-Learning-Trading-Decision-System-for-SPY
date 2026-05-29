@@ -1,0 +1,17 @@
+{
+  "holdout_mode": "benchmark_only_audit",
+  "deployment_claim_allowed": false,
+  "cost_bps": 10.0,
+  "n_holdout_days": 811,
+  "vol_bh": {
+    "sharpe": 0.6764746276355597,
+    "annualized_return": 0.10125909343055639,
+    "max_drawdown": -0.20748548079549634
+  },
+  "persistence_null": {
+    "sharpe": 1.1609918593506736,
+    "annualized_return": 0.10558174377505636,
+    "max_drawdown": -0.0754372776785529
+  },
+  "benchmark_only_note": "benchmark_only_audit mode: no ML model was evaluated on the V3 holdout. Comparing vol-targeted buy-and-hold vs persistence null only."
+}

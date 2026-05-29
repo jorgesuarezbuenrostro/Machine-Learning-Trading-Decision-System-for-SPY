@@ -1,0 +1,776 @@
+{
+  "experiment_id": "technical_v3__lightgbm",
+  "feature_set": "technical_v3",
+  "model": "lightgbm",
+  "n_folds": 45,
+  "n_predictions": 2591,
+  "seed": 2026,
+  "n_jobs": 1,
+  "folds": [
+    {
+      "fold_id": 0,
+      "train_start": "2002-11-13",
+      "train_end": "2004-11-30",
+      "test_start": "2004-12-15",
+      "test_end": "2005-03-31",
+      "n_train": 316,
+      "n_test": 73,
+      "best_params": {
+        "learning_rate": 0.1,
+        "n_estimators": 200,
+        "num_leaves": 15
+      },
+      "best_threshold": 0.55,
+      "best_mean_sharpe_delta": -0.07665068631604949,
+      "n_inner_folds": 4
+    },
+    {
+      "fold_id": 1,
+      "train_start": "2002-11-13",
+      "train_end": "2005-03-31",
+      "test_start": "2005-04-15",
+      "test_end": "2005-06-30",
+      "n_train": 399,
+      "n_test": 54,
+      "best_params": {
+        "learning_rate": 0.01,
+        "n_estimators": 100,
+        "num_leaves": 15
+      },
+      "best_threshold": 0.6,
+      "best_mean_sharpe_delta": 1.142368369720529,
+      "n_inner_folds": 4
+    },
+    {
+      "fold_id": 2,
+      "train_start": "2002-11-13",
+      "train_end": "2005-06-30",
+      "test_start": "2005-07-18",
+      "test_end": "2005-09-30",
+      "n_train": 463,
+      "n_test": 54,
+      "best_params": {
+        "learning_rate": 0.01,
+        "n_estimators": 100,
+        "num_leaves": 31
+      },
+      "best_threshold": 0.55,
+      "best_mean_sharpe_delta": 0.16757983705414878,
+      "n_inner_folds": 4
+    },
+    {
+      "fold_id": 3,
+      "train_start": "2002-11-13",
+      "train_end": "2005-09-30",
+      "test_start": "2005-10-17",
+      "test_end": "2005-12-30",
+      "n_train": 527,
+      "n_test": 53,
+      "best_params": {
+        "learning_rate": 0.01,
+        "n_estimators": 100,
+        "num_leaves": 15
+      },
+      "best_threshold": 0.6,
+      "best_mean_sharpe_delta": -0.21245461277923974,
+      "n_inner_folds": 4
+    },
+    {
+      "fold_id": 4,
+      "train_start": "2002-11-13",
+      "train_end": "2005-12-30",
+      "test_start": "2006-01-18",
+      "test_end": "2006-04-28",
+      "n_train": 590,
+      "n_test": 71,
+      "best_params": {
+        "learning_rate": 0.2,
+        "n_estimators": 100,
+        "num_leaves": 31
+      },
+      "best_threshold": 0.5,
+      "best_mean_sharpe_delta": -0.5545487933005548,
+      "n_inner_folds": 4
+    },
+    {
+      "fold_id": 5,
+      "train_start": "2002-11-13",
+      "train_end": "2006-04-28",
+      "test_start": "2006-05-15",
+      "test_end": "2006-07-31",
+      "n_train": 671,
+      "n_test": 54,
+      "best_params": {
+        "learning_rate": 0.01,
+        "n_estimators": 100,
+        "num_leaves": 31
+      },
+      "best_threshold": 0.55,
+      "best_mean_sharpe_delta": -0.4962303518910754,
+      "n_inner_folds": 4
+    },
+    {
+      "fold_id": 6,
+      "train_start": "2002-11-13",
+      "train_end": "2006-07-31",
+      "test_start": "2006-08-15",
+      "test_end": "2006-10-31",
+      "n_train": 735,
+      "n_test": 55,
+      "best_params": {
+        "learning_rate": 0.1,
+        "n_estimators": 200,
+        "num_leaves": 15
+      },
+      "best_threshold": 0.6,
+      "best_mean_sharpe_delta": -0.22559020956410877,
+      "n_inner_folds": 4
+    },
+    {
+      "fold_id": 7,
+      "train_start": "2002-11-13",
+      "train_end": "2006-10-31",
+      "test_start": "2006-11-15",
+      "test_end": "2007-02-28",
+      "n_train": 800,
+      "n_test": 70,
+      "best_params": {
+        "learning_rate": 0.2,
+        "n_estimators": 200,
+        "num_leaves": 31
+      },
+      "best_threshold": 0.5,
+      "best_mean_sharpe_delta": -0.24106864831843391,
+      "n_inner_folds": 4
+    },
+    {
+      "fold_id": 8,
+      "train_start": "2002-11-13",
+      "train_end": "2007-02-28",
+      "test_start": "2007-03-15",
+      "test_end": "2007-05-31",
+      "n_train": 880,
+      "n_test": 54,
+      "best_params": {
+        "learning_rate": 0.2,
+        "n_estimators": 200,
+        "num_leaves": 31
+      },
+      "best_threshold": 0.55,
+      "best_mean_sharpe_delta": -0.7009773441339413,
+      "n_inner_folds": 4
+    },
+    {
+      "fold_id": 9,
+      "train_start": "2002-11-13",
+      "train_end": "2007-05-31",
+      "test_start": "2007-06-15",
+      "test_end": "2007-08-31",
+      "n_train": 944,
+      "n_test": 55,
+      "best_params": {
+        "learning_rate": 0.01,
+        "n_estimators": 100,
+        "num_leaves": 31
+      },
+      "best_threshold": 0.5,
+      "best_mean_sharpe_delta": -0.7883447617068174,
+      "n_inner_folds": 4
+    },
+    {
+      "fold_id": 10,
+      "train_start": "2002-11-13",
+      "train_end": "2007-08-31",
+      "test_start": "2007-09-18",
+      "test_end": "2007-11-30",
+      "n_train": 1009,
+      "n_test": 53,
+      "best_params": {
+        "learning_rate": 0.05,
+        "n_estimators": 200,
+        "num_leaves": 63
+      },
+      "best_threshold": 0.5,
+      "best_mean_sharpe_delta": -0.9048088410651508,
+      "n_inner_folds": 4
+    },
+    {
+      "fold_id": 11,
+      "train_start": "2002-11-13",
+      "train_end": "2007-11-30",
+      "test_start": "2007-12-17",
+      "test_end": "2008-03-31",
+      "n_train": 1072,
+      "n_test": 71,
+      "best_params": {
+        "learning_rate": 0.1,
+        "n_estimators": 200,
+        "num_leaves": 31
+      },
+      "best_threshold": 0.525,
+      "best_mean_sharpe_delta": -1.3696698457392693,
+      "n_inner_folds": 4
+    },
+    {
+      "fold_id": 12,
+      "train_start": "2002-11-13",
+      "train_end": "2008-03-31",
+      "test_start": "2008-04-15",
+      "test_end": "2008-06-30",
+      "n_train": 1153,
+      "n_test": 54,
+      "best_params": {
+        "learning_rate": 0.2,
+        "n_estimators": 100,
+        "num_leaves": 15
+      },
+      "best_threshold": 0.525,
+      "best_mean_sharpe_delta": -1.080823991379994,
+      "n_inner_folds": 4
+    },
+    {
+      "fold_id": 13,
+      "train_start": "2002-11-13",
+      "train_end": "2008-06-30",
+      "test_start": "2008-07-16",
+      "test_end": "2008-09-30",
+      "n_train": 1217,
+      "n_test": 54,
+      "best_params": {
+        "learning_rate": 0.2,
+        "n_estimators": 200,
+        "num_leaves": 15
+      },
+      "best_threshold": 0.55,
+      "best_mean_sharpe_delta": -1.0226666709194117,
+      "n_inner_folds": 4
+    },
+    {
+      "fold_id": 14,
+      "train_start": "2002-11-13",
+      "train_end": "2008-09-30",
+      "test_start": "2008-10-15",
+      "test_end": "2008-12-31",
+      "n_train": 1281,
+      "n_test": 54,
+      "best_params": {
+        "learning_rate": 0.01,
+        "n_estimators": 100,
+        "num_leaves": 63
+      },
+      "best_threshold": 0.5,
+      "best_mean_sharpe_delta": -0.7075786795967083,
+      "n_inner_folds": 4
+    },
+    {
+      "fold_id": 15,
+      "train_start": "2002-11-13",
+      "train_end": "2008-12-31",
+      "test_start": "2009-01-16",
+      "test_end": "2009-04-30",
+      "n_train": 1345,
+      "n_test": 72,
+      "best_params": {
+        "learning_rate": 0.01,
+        "n_estimators": 200,
+        "num_leaves": 15
+      },
+      "best_threshold": 0.525,
+      "best_mean_sharpe_delta": -0.8510125056426376,
+      "n_inner_folds": 4
+    },
+    {
+      "fold_id": 16,
+      "train_start": "2002-11-13",
+      "train_end": "2009-04-30",
+      "test_start": "2009-05-15",
+      "test_end": "2009-07-31",
+      "n_train": 1427,
+      "n_test": 54,
+      "best_params": {
+        "learning_rate": 0.1,
+        "n_estimators": 100,
+        "num_leaves": 15
+      },
+      "best_threshold": 0.5,
+      "best_mean_sharpe_delta": -1.23905113030997,
+      "n_inner_folds": 4
+    },
+    {
+      "fold_id": 17,
+      "train_start": "2002-11-13",
+      "train_end": "2009-07-31",
+      "test_start": "2009-08-17",
+      "test_end": "2009-10-30",
+      "n_train": 1491,
+      "n_test": 54,
+      "best_params": {
+        "learning_rate": 0.01,
+        "n_estimators": 100,
+        "num_leaves": 31
+      },
+      "best_threshold": 0.5,
+      "best_mean_sharpe_delta": -0.9365836158216339,
+      "n_inner_folds": 4
+    },
+    {
+      "fold_id": 18,
+      "train_start": "2002-11-13",
+      "train_end": "2009-10-30",
+      "test_start": "2009-11-16",
+      "test_end": "2010-02-26",
+      "n_train": 1555,
+      "n_test": 70,
+      "best_params": {
+        "learning_rate": 0.01,
+        "n_estimators": 100,
+        "num_leaves": 15
+      },
+      "best_threshold": 0.6,
+      "best_mean_sharpe_delta": -1.1911219491523695,
+      "n_inner_folds": 4
+    },
+    {
+      "fold_id": 19,
+      "train_start": "2002-11-13",
+      "train_end": "2010-02-26",
+      "test_start": "2010-03-15",
+      "test_end": "2010-05-28",
+      "n_train": 1635,
+      "n_test": 54,
+      "best_params": {
+        "learning_rate": 0.01,
+        "n_estimators": 100,
+        "num_leaves": 31
+      },
+      "best_threshold": 0.525,
+      "best_mean_sharpe_delta": -1.4015628354156306,
+      "n_inner_folds": 4
+    },
+    {
+      "fold_id": 20,
+      "train_start": "2002-11-13",
+      "train_end": "2010-05-28",
+      "test_start": "2010-06-15",
+      "test_end": "2010-08-31",
+      "n_train": 1699,
+      "n_test": 55,
+      "best_params": {
+        "learning_rate": 0.01,
+        "n_estimators": 100,
+        "num_leaves": 31
+      },
+      "best_threshold": 0.5,
+      "best_mean_sharpe_delta": -1.316139638275608,
+      "n_inner_folds": 4
+    },
+    {
+      "fold_id": 21,
+      "train_start": "2002-11-13",
+      "train_end": "2010-08-31",
+      "test_start": "2010-09-16",
+      "test_end": "2010-11-30",
+      "n_train": 1764,
+      "n_test": 53,
+      "best_params": {
+        "learning_rate": 0.01,
+        "n_estimators": 100,
+        "num_leaves": 63
+      },
+      "best_threshold": 0.5,
+      "best_mean_sharpe_delta": -1.199245038343736,
+      "n_inner_folds": 4
+    },
+    {
+      "fold_id": 22,
+      "train_start": "2002-11-13",
+      "train_end": "2010-11-30",
+      "test_start": "2010-12-15",
+      "test_end": "2011-03-31",
+      "n_train": 1827,
+      "n_test": 74,
+      "best_params": {
+        "learning_rate": 0.01,
+        "n_estimators": 200,
+        "num_leaves": 15
+      },
+      "best_threshold": 0.5,
+      "best_mean_sharpe_delta": -1.2152134452935275,
+      "n_inner_folds": 4
+    },
+    {
+      "fold_id": 23,
+      "train_start": "2002-11-13",
+      "train_end": "2011-03-31",
+      "test_start": "2011-04-15",
+      "test_end": "2011-06-30",
+      "n_train": 1911,
+      "n_test": 53,
+      "best_params": {
+        "learning_rate": 0.01,
+        "n_estimators": 200,
+        "num_leaves": 63
+      },
+      "best_threshold": 0.5,
+      "best_mean_sharpe_delta": -1.361049470965125,
+      "n_inner_folds": 4
+    },
+    {
+      "fold_id": 24,
+      "train_start": "2002-11-13",
+      "train_end": "2011-06-30",
+      "test_start": "2011-07-18",
+      "test_end": "2011-09-30",
+      "n_train": 1974,
+      "n_test": 54,
+      "best_params": {
+        "learning_rate": 0.01,
+        "n_estimators": 100,
+        "num_leaves": 15
+      },
+      "best_threshold": 0.5,
+      "best_mean_sharpe_delta": -1.5840558321830434,
+      "n_inner_folds": 4
+    },
+    {
+      "fold_id": 25,
+      "train_start": "2002-11-13",
+      "train_end": "2011-09-30",
+      "test_start": "2011-10-17",
+      "test_end": "2011-12-30",
+      "n_train": 2038,
+      "n_test": 53,
+      "best_params": {
+        "learning_rate": 0.01,
+        "n_estimators": 100,
+        "num_leaves": 63
+      },
+      "best_threshold": 0.5,
+      "best_mean_sharpe_delta": -1.3898633945320902,
+      "n_inner_folds": 4
+    },
+    {
+      "fold_id": 26,
+      "train_start": "2002-11-13",
+      "train_end": "2011-12-30",
+      "test_start": "2012-01-18",
+      "test_end": "2012-04-30",
+      "n_train": 2101,
+      "n_test": 72,
+      "best_params": {
+        "learning_rate": 0.01,
+        "n_estimators": 100,
+        "num_leaves": 63
+      },
+      "best_threshold": 0.5,
+      "best_mean_sharpe_delta": -1.5462445776974525,
+      "n_inner_folds": 4
+    },
+    {
+      "fold_id": 27,
+      "train_start": "2002-11-13",
+      "train_end": "2012-04-30",
+      "test_start": "2012-05-15",
+      "test_end": "2012-07-31",
+      "n_train": 2183,
+      "n_test": 54,
+      "best_params": {
+        "learning_rate": 0.1,
+        "n_estimators": 100,
+        "num_leaves": 15
+      },
+      "best_threshold": 0.5,
+      "best_mean_sharpe_delta": -1.5234417333464398,
+      "n_inner_folds": 4
+    },
+    {
+      "fold_id": 28,
+      "train_start": "2002-11-13",
+      "train_end": "2012-07-31",
+      "test_start": "2012-08-15",
+      "test_end": "2012-10-31",
+      "n_train": 2247,
+      "n_test": 53,
+      "best_params": {
+        "learning_rate": 0.01,
+        "n_estimators": 100,
+        "num_leaves": 31
+      },
+      "best_threshold": 0.5,
+      "best_mean_sharpe_delta": -1.361686031547323,
+      "n_inner_folds": 4
+    },
+    {
+      "fold_id": 29,
+      "train_start": "2002-11-13",
+      "train_end": "2012-10-31",
+      "test_start": "2012-11-15",
+      "test_end": "2013-02-28",
+      "n_train": 2310,
+      "n_test": 71,
+      "best_params": {
+        "learning_rate": 0.05,
+        "n_estimators": 200,
+        "num_leaves": 15
+      },
+      "best_threshold": 0.5,
+      "best_mean_sharpe_delta": -1.1539476195517304,
+      "n_inner_folds": 4
+    },
+    {
+      "fold_id": 30,
+      "train_start": "2002-11-13",
+      "train_end": "2013-02-28",
+      "test_start": "2013-03-15",
+      "test_end": "2013-05-31",
+      "n_train": 2391,
+      "n_test": 54,
+      "best_params": {
+        "learning_rate": 0.2,
+        "n_estimators": 200,
+        "num_leaves": 15
+      },
+      "best_threshold": 0.5,
+      "best_mean_sharpe_delta": -1.1782041848075675,
+      "n_inner_folds": 4
+    },
+    {
+      "fold_id": 31,
+      "train_start": "2002-11-13",
+      "train_end": "2013-05-31",
+      "test_start": "2013-06-17",
+      "test_end": "2013-08-30",
+      "n_train": 2455,
+      "n_test": 54,
+      "best_params": {
+        "learning_rate": 0.05,
+        "n_estimators": 100,
+        "num_leaves": 31
+      },
+      "best_threshold": 0.5,
+      "best_mean_sharpe_delta": -0.931635283808331,
+      "n_inner_folds": 4
+    },
+    {
+      "fold_id": 32,
+      "train_start": "2002-11-13",
+      "train_end": "2013-08-30",
+      "test_start": "2013-09-17",
+      "test_end": "2013-11-29",
+      "n_train": 2519,
+      "n_test": 53,
+      "best_params": {
+        "learning_rate": 0.01,
+        "n_estimators": 100,
+        "num_leaves": 63
+      },
+      "best_threshold": 0.5,
+      "best_mean_sharpe_delta": -1.1449096541254788,
+      "n_inner_folds": 4
+    },
+    {
+      "fold_id": 33,
+      "train_start": "2002-11-13",
+      "train_end": "2013-11-29",
+      "test_start": "2013-12-16",
+      "test_end": "2014-03-31",
+      "n_train": 2582,
+      "n_test": 72,
+      "best_params": {
+        "learning_rate": 0.05,
+        "n_estimators": 100,
+        "num_leaves": 15
+      },
+      "best_threshold": 0.5,
+      "best_mean_sharpe_delta": -1.4663251310457486,
+      "n_inner_folds": 4
+    },
+    {
+      "fold_id": 34,
+      "train_start": "2002-11-13",
+      "train_end": "2014-03-31",
+      "test_start": "2014-04-15",
+      "test_end": "2014-06-30",
+      "n_train": 2664,
+      "n_test": 53,
+      "best_params": {
+        "learning_rate": 0.2,
+        "n_estimators": 100,
+        "num_leaves": 15
+      },
+      "best_threshold": 0.5,
+      "best_mean_sharpe_delta": -1.0657373470958273,
+      "n_inner_folds": 4
+    },
+    {
+      "fold_id": 35,
+      "train_start": "2002-11-13",
+      "train_end": "2014-06-30",
+      "test_start": "2014-07-16",
+      "test_end": "2014-09-30",
+      "n_train": 2727,
+      "n_test": 54,
+      "best_params": {
+        "learning_rate": 0.01,
+        "n_estimators": 100,
+        "num_leaves": 15
+      },
+      "best_threshold": 0.5,
+      "best_mean_sharpe_delta": -1.0515853838682168,
+      "n_inner_folds": 4
+    },
+    {
+      "fold_id": 36,
+      "train_start": "2002-11-13",
+      "train_end": "2014-09-30",
+      "test_start": "2014-10-15",
+      "test_end": "2014-12-31",
+      "n_train": 2791,
+      "n_test": 54,
+      "best_params": {
+        "learning_rate": 0.01,
+        "n_estimators": 100,
+        "num_leaves": 15
+      },
+      "best_threshold": 0.5,
+      "best_mean_sharpe_delta": -0.9749271607402008,
+      "n_inner_folds": 4
+    },
+    {
+      "fold_id": 37,
+      "train_start": "2002-11-13",
+      "train_end": "2014-12-31",
+      "test_start": "2015-01-16",
+      "test_end": "2015-04-30",
+      "n_train": 2855,
+      "n_test": 72,
+      "best_params": {
+        "learning_rate": 0.01,
+        "n_estimators": 200,
+        "num_leaves": 63
+      },
+      "best_threshold": 0.5,
+      "best_mean_sharpe_delta": -1.0920680077439977,
+      "n_inner_folds": 4
+    },
+    {
+      "fold_id": 38,
+      "train_start": "2002-11-13",
+      "train_end": "2015-04-30",
+      "test_start": "2015-05-15",
+      "test_end": "2015-07-31",
+      "n_train": 2937,
+      "n_test": 54,
+      "best_params": {
+        "learning_rate": 0.2,
+        "n_estimators": 200,
+        "num_leaves": 31
+      },
+      "best_threshold": 0.5,
+      "best_mean_sharpe_delta": -1.1591287433309956,
+      "n_inner_folds": 4
+    },
+    {
+      "fold_id": 39,
+      "train_start": "2002-11-13",
+      "train_end": "2015-07-31",
+      "test_start": "2015-08-17",
+      "test_end": "2015-10-30",
+      "n_train": 3001,
+      "n_test": 54,
+      "best_params": {
+        "learning_rate": 0.01,
+        "n_estimators": 100,
+        "num_leaves": 63
+      },
+      "best_threshold": 0.5,
+      "best_mean_sharpe_delta": -1.1160867672842967,
+      "n_inner_folds": 4
+    },
+    {
+      "fold_id": 40,
+      "train_start": "2002-11-13",
+      "train_end": "2015-10-30",
+      "test_start": "2015-11-16",
+      "test_end": "2016-02-29",
+      "n_train": 3065,
+      "n_test": 71,
+      "best_params": {
+        "learning_rate": 0.01,
+        "n_estimators": 100,
+        "num_leaves": 15
+      },
+      "best_threshold": 0.5,
+      "best_mean_sharpe_delta": -1.1101153067168565,
+      "n_inner_folds": 4
+    },
+    {
+      "fold_id": 41,
+      "train_start": "2002-11-13",
+      "train_end": "2016-02-29",
+      "test_start": "2016-03-15",
+      "test_end": "2016-05-31",
+      "n_train": 3146,
+      "n_test": 54,
+      "best_params": {
+        "learning_rate": 0.2,
+        "n_estimators": 200,
+        "num_leaves": 63
+      },
+      "best_threshold": 0.525,
+      "best_mean_sharpe_delta": -1.3450347851399624,
+      "n_inner_folds": 4
+    },
+    {
+      "fold_id": 42,
+      "train_start": "2002-11-13",
+      "train_end": "2016-05-31",
+      "test_start": "2016-06-15",
+      "test_end": "2016-08-31",
+      "n_train": 3210,
+      "n_test": 55,
+      "best_params": {
+        "learning_rate": 0.1,
+        "n_estimators": 100,
+        "num_leaves": 31
+      },
+      "best_threshold": 0.5,
+      "best_mean_sharpe_delta": -1.1600483432949469,
+      "n_inner_folds": 4
+    },
+    {
+      "fold_id": 43,
+      "train_start": "2002-11-13",
+      "train_end": "2016-08-31",
+      "test_start": "2016-09-16",
+      "test_end": "2016-11-30",
+      "n_train": 3275,
+      "n_test": 53,
+      "best_params": {
+        "learning_rate": 0.1,
+        "n_estimators": 200,
+        "num_leaves": 63
+      },
+      "best_threshold": 0.5,
+      "best_mean_sharpe_delta": -1.1196556252498637,
+      "n_inner_folds": 4
+    },
+    {
+      "fold_id": 44,
+      "train_start": "2002-11-13",
+      "train_end": "2016-11-30",
+      "test_start": "2016-12-15",
+      "test_end": "2016-12-30",
+      "n_train": 3338,
+      "n_test": 9,
+      "best_params": {
+        "learning_rate": 0.2,
+        "n_estimators": 200,
+        "num_leaves": 31
+      },
+      "best_threshold": 0.525,
+      "best_mean_sharpe_delta": -1.1035914330865295,
+      "n_inner_folds": 4
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+gdelt:
+  terms:
+    # Single-phrase queries — compound AND queries ("X" "Y") return empty 200
+    # in the GDELT DOC API. "S&P 500" is rejected (illegal & character).
+    # These three phrases are confirmed to return articles in the debug run
+    # (debug_gdelt.py, 2026-05-20).
+    - '"stock market"'
+    - '"Federal Reserve"'
+    - '"Wall Street"'
+  max_records_per_query: 250
+  language: English
+  # 7-day sample windows used in smoke test and full collection
+  sample_window_days: 7
+
+reddit:
+  role: appendix_candidate
+  subreddits:
+    - investing
+    - stocks
+  # Appendix-only per master decision log sentiment section.
+  # Prohibited from headline cells, winner selection, and deployment claims.

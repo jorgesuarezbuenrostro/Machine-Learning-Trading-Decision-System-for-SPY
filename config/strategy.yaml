@@ -1,0 +1,6 @@
+signal_threshold: 0.5
+vol_target_annual: 0.15
+max_leverage: 1.5
+vol_halflife_days: 20
+vol_min_days: 20
+cold_start_weight: 0.0

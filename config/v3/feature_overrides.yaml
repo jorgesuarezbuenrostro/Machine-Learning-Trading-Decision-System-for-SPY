@@ -1,0 +1,3 @@
+# V3 feature soft-warn overrides (per C-D13)
+# Populate if a feature shows 0.4 < |Pearson| <= 0.7 during C3 pipeline run.
+overrides: {}

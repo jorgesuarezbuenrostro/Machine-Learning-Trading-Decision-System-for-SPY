@@ -1,0 +1,34 @@
+{
+  "unknown": {
+    "label": "vol_target_BH",
+    "sharpe": -1.5837937908451272,
+    "ann_return": -0.19225249557526092,
+    "ann_vol": 0.12138732749588138,
+    "max_drawdown": -0.07950512942542154,
+    "n_days": 60
+  },
+  "high": {
+    "label": "vol_target_BH",
+    "sharpe": -1.0085432902932225,
+    "ann_return": -0.17659526303622353,
+    "ann_vol": 0.17509933855678167,
+    "max_drawdown": -0.5448001091282928,
+    "n_days": 953
+  },
+  "mid": {
+    "label": "vol_target_BH",
+    "sharpe": 0.06171403126012169,
+    "ann_return": 0.009515261056449287,
+    "ann_vol": 0.15418310653444298,
+    "max_drawdown": -0.25063463226670446,
+    "n_days": 981
+  },
+  "low": {
+    "label": "vol_target_BH",
+    "sharpe": 3.104285182666755,
+    "ann_return": 0.39088073300617454,
+    "ann_vol": 0.12591650251359512,
+    "max_drawdown": -0.07858764487749892,
+    "n_days": 1563
+  }
+}

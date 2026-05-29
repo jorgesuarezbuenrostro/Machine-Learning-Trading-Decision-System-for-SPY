@@ -1,0 +1,25 @@
+Model,Model Type,Feature Set,Cost (bps),Delta_Sharpe,Passes Criteria?
+H1,logistic_regression,Technical,0,N/A,N/A
+H1,logistic_regression,Technical,5,-0.6051,FAIL
+H1,logistic_regression,Technical,10,-0.6324,FAIL
+H1,logistic_regression,Technical,25,N/A,N/A
+H2,random_forest,Technical,0,N/A,N/A
+H2,random_forest,Technical,5,-0.5691,FAIL
+H2,random_forest,Technical,10,-0.5938,FAIL
+H2,random_forest,Technical,25,N/A,N/A
+H3,lightgbm,Technical,0,N/A,N/A
+H3,lightgbm,Technical,5,-0.8159,FAIL
+H3,lightgbm,Technical,10,-0.8395,FAIL
+H3,lightgbm,Technical,25,N/A,N/A
+H4,logistic_regression,Technical Macro Regime,0,N/A,N/A
+H4,logistic_regression,Technical Macro Regime,5,-0.6867,FAIL
+H4,logistic_regression,Technical Macro Regime,10,-0.7143,FAIL
+H4,logistic_regression,Technical Macro Regime,25,N/A,N/A
+H5,random_forest,Technical Macro Regime,0,N/A,N/A
+H5,random_forest,Technical Macro Regime,5,-0.6041,FAIL
+H5,random_forest,Technical Macro Regime,10,-0.6300,FAIL
+H5,random_forest,Technical Macro Regime,25,N/A,N/A
+H6,lightgbm,Technical Macro Regime,0,N/A,N/A
+H6,lightgbm,Technical Macro Regime,5,-0.9948,FAIL
+H6,lightgbm,Technical Macro Regime,10,-1.0370,FAIL
+H6,lightgbm,Technical Macro Regime,25,N/A,N/A

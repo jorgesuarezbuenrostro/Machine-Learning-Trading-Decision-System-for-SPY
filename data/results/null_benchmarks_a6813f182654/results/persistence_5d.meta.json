@@ -1,0 +1,9 @@
+{
+  "label": "persistence_5d",
+  "period_start": "2020-03-27",
+  "period_end": "2025-09-29",
+  "n_days": 1384,
+  "run_hash": "b088cca2567a41e7",
+  "roundtrip_bps": 5.0,
+  "initial_capital": 1.0
+}

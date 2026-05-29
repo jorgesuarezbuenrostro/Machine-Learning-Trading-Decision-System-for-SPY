@@ -1,0 +1,26 @@
+{
+  "experiment_id": "technical_v3__random_forest",
+  "ml_sharpe_by_cost": {
+    "0bps": 0.23752479664238632,
+    "5bps": 0.10544090274951277,
+    "10bps": -0.024536503031928995,
+    "25bps": -0.40131334763365945
+  },
+  "bh_sharpe": 0.5692421692424596,
+  "persistence_null_sharpe_10bps": -0.3435771674453685,
+  "sharpe_delta_10bps_vs_vol_bh": -0.5937786722743886,
+  "bootstrap": {
+    "sharpe_delta_observed": -0.5846985917002228,
+    "bootstrap_ci_lower_95": -5.948682225135106,
+    "bootstrap_ci_upper_95": 4.211871895993563,
+    "two_sided_p_value": 0.7078,
+    "ci_lower_positive": false
+  },
+  "random_null": {
+    "ml_sharpe_at_cost": -0.024536503031928995,
+    "random_null_n_paths": 5000,
+    "random_null_mean_sharpe": 0.1454841080914965,
+    "random_null_p95_sharpe": 0.4873800923151677,
+    "ml_sharpe_percentile_in_random": 20.880000000000003
+  }
+}

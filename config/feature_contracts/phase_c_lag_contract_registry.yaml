@@ -1,0 +1,57 @@
+# Phase C lag contract registry — Phase D sentiment reservations
+# DO NOT EDIT manually. Verified by sha256 in phase_c_lag_contract_registry.sha256.
+registry_format_version: 1
+generated_at: "2026-05-19"
+source_timestamp_rule: "news_published_at < market_close_t"
+contracts:
+  - feature: sent_avg_lag1
+    min_lag: 1
+    description: "Daily mean FinBERT sentiment score — Phase D"
+  - feature: sent_std_lag1
+    min_lag: 1
+    description: "Daily std of FinBERT sentiment — Phase D"
+  - feature: sent_balance_lag1
+    min_lag: 1
+    description: "Bullish count minus bearish count — Phase D"
+  - feature: sent_bullish_ratio_lag1
+    min_lag: 1
+    description: "Bullish count / total count — Phase D"
+  - feature: sent_bearish_ratio_lag1
+    min_lag: 1
+    description: "Bearish count / total count — Phase D"
+  - feature: sent_news_count_lag1
+    min_lag: 1
+    description: "Total article count — Phase D"
+  - feature: sent_change_1d_lag1
+    min_lag: 1
+    description: "First difference of sent_avg — Phase D"
+  - feature: sent_ma3_lag1
+    min_lag: 1
+    description: "3-day rolling mean of sent_avg — Phase D"
+  - feature: sent_ma5_lag1
+    min_lag: 1
+    description: "5-day rolling mean of sent_avg — Phase D"
+  - feature: sent_vol_5_lag1
+    min_lag: 1
+    description: "5-day rolling std of sent_avg — Phase D"
+  - feature: sent_extreme_bullish_lag1
+    min_lag: 1
+    description: "Binary: sent_avg > 0.4 — Phase D"
+  - feature: sent_extreme_bearish_lag1
+    min_lag: 1
+    description: "Binary: sent_avg < -0.4 — Phase D"
+  - feature: sent_x_vix_z20_lag1
+    min_lag: 1
+    description: "Interaction: sent_avg * vix_z20 — Phase D"
+  - feature: sent_x_move_z20_lag1
+    min_lag: 1
+    description: "Interaction: sent_avg * move_z20 — Phase D"
+  - feature: sent_x_uso_z20_lag1
+    min_lag: 1
+    description: "Interaction: sent_avg * uso_z20 — Phase D"
+  - feature: sent_bearish_ratio_x_vix_z20_lag1
+    min_lag: 1
+    description: "Interaction: sent_bearish_ratio * vix_z20 — Phase D"
+  - feature: sent_news_count_x_bollinger_width_lag1
+    min_lag: 1
+    description: "Interaction: sent_news_count * bollinger_width — Phase D"

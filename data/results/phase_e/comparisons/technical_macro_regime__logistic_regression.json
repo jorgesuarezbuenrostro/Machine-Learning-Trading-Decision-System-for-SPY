@@ -1,0 +1,26 @@
+{
+  "experiment_id": "technical_macro_regime__logistic_regression",
+  "ml_sharpe_by_cost": {
+    "0bps": 0.8995069486119741,
+    "5bps": 0.8071663691880524,
+    "10bps": 0.7156247761346165,
+    "25bps": 0.44610731981561697
+  },
+  "bh_sharpe": 1.0902454848761536,
+  "persistence_null_sharpe_10bps": 0.17419404007290057,
+  "sharpe_delta_10bps_vs_vol_bh": -0.3746207087415371,
+  "bootstrap": {
+    "sharpe_delta_observed": -0.3402684365404913,
+    "bootstrap_ci_lower_95": -6.390067544028941,
+    "bootstrap_ci_upper_95": 4.382561041250457,
+    "two_sided_p_value": 0.8788,
+    "ci_lower_positive": false
+  },
+  "random_null": {
+    "ml_sharpe_at_cost": 0.7156247761346165,
+    "random_null_n_paths": 5000,
+    "random_null_mean_sharpe": 0.6082132584793245,
+    "random_null_p95_sharpe": 1.3409689140820447,
+    "ml_sharpe_percentile_in_random": 61.419999999999995
+  }
+}

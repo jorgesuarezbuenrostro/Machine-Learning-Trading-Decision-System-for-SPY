@@ -1,0 +1,7 @@
+deployment_status: no_ml_deployment
+diagnostic_challenger_model: none
+evaluation_cost_bps: 10
+persistence_null_runs_in_benchmark_only_audit: true
+phase_f_holdout_mode: benchmark_only_audit
+selected_model_id: none
+winner_selected_before_holdout: true

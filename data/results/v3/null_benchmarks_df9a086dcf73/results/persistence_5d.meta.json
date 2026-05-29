@@ -1,0 +1,9 @@
+{
+  "label": "persistence_5d",
+  "period_start": "2002-11-13",
+  "period_end": "2016-12-29",
+  "n_days": 3557,
+  "run_hash": "3314f46e3c403788",
+  "roundtrip_bps": 5.0,
+  "initial_capital": 1.0
+}

@@ -1,0 +1,5 @@
+gdelt_core: true
+reddit_appendix_only: true
+reddit_headline_allowed: false
+reddit_model_selection_allowed: false
+sentiment_warmup_days: 5

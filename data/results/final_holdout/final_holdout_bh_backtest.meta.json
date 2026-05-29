@@ -1,0 +1,9 @@
+{
+  "label": "vol_bh_holdout",
+  "period_start": "2025-10-01",
+  "period_end": "2026-03-27",
+  "n_days": 123,
+  "run_hash": "43e641e32bcb5fdd",
+  "roundtrip_bps": 0.0,
+  "initial_capital": 1.0
+}

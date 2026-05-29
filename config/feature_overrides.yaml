@@ -1,0 +1,39 @@
+overrides:
+  - feature: return_1d
+    correlation_observed: null  # populated by first audit
+    correlation_threshold: 0.4
+    justification: |
+      return_1d = spy_close.pct_change(1) uses close[t] and close[t-1]. Both
+      are known at close of t, strictly prior to the target's open[t+1] to
+      open[t+2] window. Its correlation with target reflects short-horizon
+      momentum, a documented market property. Future-invariance and
+      negative-shift checks pass independently.
+    approved_by: Luis Negrete
+    approved_on: "2026-05-19"
+  - feature: return_5d
+    correlation_observed: null
+    correlation_threshold: 0.4
+    justification: |
+      return_5d = spy_close.pct_change(5) uses close[t-5..t]. Same momentum
+      rationale as return_1d, weaker signal at 5-day horizon. Leakage checks
+      pass independently.
+    approved_by: Luis Negrete
+    approved_on: "2026-05-19"
+  - feature: ema9_above_ma20
+    correlation_observed: null
+    correlation_threshold: 0.4
+    justification: |
+      Binary structural momentum indicator. EMA9 > MA20 reflects short-term
+      trend strength. Both inputs use spy_close[<=t]; no future leakage.
+      Future-invariance and negative-shift checks pass.
+    approved_by: Luis Negrete
+    approved_on: "2026-05-19"
+  - feature: bullish_ma_stack
+    correlation_observed: null
+    correlation_threshold: 0.4
+    justification: |
+      Conjunction of three structural momentum flags. All inputs use
+      spy_close[<=t]. Strongest momentum signal in the technical family,
+      expected to land in the upper soft-warn band. Leakage checks pass.
+    approved_by: Luis Negrete
+    approved_on: "2026-05-19"

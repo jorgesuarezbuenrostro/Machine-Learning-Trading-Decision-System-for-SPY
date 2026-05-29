@@ -1,0 +1,6 @@
+method: stationary_block_bootstrap
+block_length: 10
+n_resamples: 10000
+bootstrap_seed: 2026
+random_null_seed: 202603
+n_random_paths: 5000

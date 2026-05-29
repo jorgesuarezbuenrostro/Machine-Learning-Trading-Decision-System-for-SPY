@@ -1,0 +1,9 @@
+{
+  "label": "technical_macro_regime_v3__random_forest_5.0bps",
+  "period_start": "2004-12-15",
+  "period_end": "2016-12-27",
+  "n_days": 2590,
+  "run_hash": "7e67572858f7f909",
+  "roundtrip_bps": 5.0,
+  "initial_capital": 1.0
+}

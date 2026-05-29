@@ -1,0 +1,15 @@
+window_start: 2020-03-27
+window_end: 2026-03-31
+holdout_start: 2025-10-01
+
+symbols:
+  spy: SPY
+  vix: ^VIX
+  uso: USO
+  tlt: TLT
+  move: __manual__   # D1: yfinance ^MOVE is forbidden; manual waterfall only
+
+frequency: B
+
+fred_series:
+  - DGS10   # Phase A sentinel; full series list deferred to Phase C (N1)

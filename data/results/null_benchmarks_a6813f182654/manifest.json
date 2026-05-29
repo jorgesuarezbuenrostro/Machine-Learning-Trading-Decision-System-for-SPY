@@ -1,0 +1,18 @@
+{
+  "comparison.json": "f9f0e8bf241187f6273226b2d15406be9f4d4eab74cf893719ca89b9200050b0",
+  "cost_sweep/vol_target_BH_bps0.meta.json": "0f79858704da7e03d898ecacef76afeb641fd27a657ffd90be8d914a9c9ca249",
+  "cost_sweep/vol_target_BH_bps0.parquet": "235f2770778b863187e6b323f90c13c412eb00a20998de72a602e13cfac1df3d",
+  "cost_sweep/vol_target_BH_bps10.meta.json": "84094bbdf823d4df6ca19284d31b10b2764c2c3a6273f49f3ddcc8c81c49436a",
+  "cost_sweep/vol_target_BH_bps10.parquet": "fce58e5021b31db12626444bfa709cf0cd0162ff77c93f955d571d0d05b17d89",
+  "cost_sweep/vol_target_BH_bps25.meta.json": "1ace85d8a3cd59474ce1c401ddcf6d1172ca4d338354dfb1e3f332952e5fee4b",
+  "cost_sweep/vol_target_BH_bps25.parquet": "053497beb837de95ebe009608897cf442f7a0365c9cca7a96c9494f217301b31",
+  "cost_sweep/vol_target_BH_bps5.meta.json": "60ba6f4d9ecaabf4bc0ad851a9ec22071a71a207acd071a687694170604eadcb",
+  "cost_sweep/vol_target_BH_bps5.parquet": "c94060c95c4e1a27d617927afd6313b8c5d62c53e64776e8529591166f33d9d5",
+  "regime_metrics.json": "a38c016241535ff60743546e0451d4e920701322a704f417c8144f6cacc13832",
+  "results/buy_and_hold.meta.json": "6b1f2fe928621dcbd2bb4d40e235d60b254adf4fecd499924f1d2b82993d20ac",
+  "results/buy_and_hold.parquet": "8eae06068c57e8be6c464a8c20889f4a279a254fafab6fb6cdb4a448747c327d",
+  "results/persistence_5d.meta.json": "6f5319959842715800edccc714eaef8ea12915187d43ad16e7fe07855f6da0a9",
+  "results/persistence_5d.parquet": "ad6e278b9b642d982135d6f6dfb4e8ca68155b86ab563d3c0050a7f85a22cfdd",
+  "results/vol_target_BH.meta.json": "f785968fa94deef3dbd672d0404098492ad75a337b1663c05e40022a76ac1647",
+  "results/vol_target_BH.parquet": "c94060c95c4e1a27d617927afd6313b8c5d62c53e64776e8529591166f33d9d5"
+}

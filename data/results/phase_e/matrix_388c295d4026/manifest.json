@@ -1,0 +1,114 @@
+{
+  "run_id": "388c295d4026",
+  "generated_at": "2026-05-20T22:23:11+00:00",
+  "sentiment_approved": false,
+  "cells": [
+    {
+      "cell_id": "H1",
+      "feature_set": "technical",
+      "model": "logistic_regression",
+      "run_status": "completed",
+      "prediction_status": "completed",
+      "backtest_status": "completed"
+    },
+    {
+      "cell_id": "H2",
+      "feature_set": "technical",
+      "model": "random_forest",
+      "run_status": "completed",
+      "prediction_status": "completed",
+      "backtest_status": "completed"
+    },
+    {
+      "cell_id": "H3",
+      "feature_set": "technical",
+      "model": "lightgbm",
+      "run_status": "completed",
+      "prediction_status": "completed",
+      "backtest_status": "completed"
+    },
+    {
+      "cell_id": "H4",
+      "feature_set": "technical_macro_regime",
+      "model": "logistic_regression",
+      "run_status": "completed",
+      "prediction_status": "completed",
+      "backtest_status": "completed"
+    },
+    {
+      "cell_id": "H5",
+      "feature_set": "technical_macro_regime",
+      "model": "random_forest",
+      "run_status": "completed",
+      "prediction_status": "completed",
+      "backtest_status": "completed"
+    },
+    {
+      "cell_id": "H6",
+      "feature_set": "technical_macro_regime",
+      "model": "lightgbm",
+      "run_status": "completed",
+      "prediction_status": "completed",
+      "backtest_status": "completed"
+    },
+    {
+      "cell_id": "H7",
+      "feature_set": "technical_macro_regime_sentiment",
+      "model": "logistic_regression",
+      "run_status": "skipped_sentiment_not_approved"
+    },
+    {
+      "cell_id": "H8",
+      "feature_set": "technical_macro_regime_sentiment",
+      "model": "random_forest",
+      "run_status": "skipped_sentiment_not_approved"
+    },
+    {
+      "cell_id": "H9",
+      "feature_set": "technical_macro_regime_sentiment",
+      "model": "lightgbm",
+      "run_status": "skipped_sentiment_not_approved"
+    },
+    {
+      "cell_id": "H10",
+      "feature_set": "n/a",
+      "model": "persistence_null",
+      "run_status": "completed",
+      "prediction_status": "completed_null",
+      "backtest_status": "completed_null"
+    },
+    {
+      "cell_id": "H11",
+      "feature_set": "n/a",
+      "model": "turnover_matched_random_null",
+      "run_status": "completed",
+      "prediction_status": "completed_null",
+      "backtest_status": "completed_null"
+    },
+    {
+      "cell_id": "A1",
+      "ablation_type": "finbert_vs_lm",
+      "run_status": "skipped_sentiment_not_approved"
+    },
+    {
+      "cell_id": "A2a",
+      "ablation_type": "covid_include_exclude",
+      "run_status": "pending_ablation"
+    },
+    {
+      "cell_id": "A2b",
+      "ablation_type": "covid_include_exclude",
+      "run_status": "skipped_sentiment_not_approved"
+    },
+    {
+      "cell_id": "A3",
+      "ablation_type": "fixed_vs_cost_aware_threshold",
+      "run_status": "pending_ablation"
+    },
+    {
+      "cell_id": "A4",
+      "ablation_type": "raw_vs_isotonic_calibration",
+      "run_status": "pending_ablation"
+    }
+  ]
+}

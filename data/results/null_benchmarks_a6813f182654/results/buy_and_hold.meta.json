@@ -1,0 +1,9 @@
+{
+  "label": "buy_and_hold",
+  "period_start": "2020-03-27",
+  "period_end": "2025-09-29",
+  "n_days": 1384,
+  "run_hash": "9031472d3b98a6b0",
+  "roundtrip_bps": 0.0,
+  "initial_capital": 1.0
+}

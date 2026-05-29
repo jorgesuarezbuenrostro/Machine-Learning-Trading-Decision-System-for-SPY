@@ -1,0 +1,9 @@
+{
+  "label": "ml_holdout",
+  "period_start": "2025-10-01",
+  "period_end": "2026-03-27",
+  "n_days": 123,
+  "run_hash": "992b623f251c8f80",
+  "roundtrip_bps": 10.0,
+  "initial_capital": 1.0
+}

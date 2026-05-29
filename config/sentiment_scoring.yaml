@@ -1,0 +1,30 @@
+lm:
+  lexicon_version: 2020
+  lexicon_path: "data/raw/lexicons/lm_2020_master_dict.csv"
+  # Methodology audit: "flip" is the documented default for LM negation — see docs/master_decision_log.md
+  negation_mode: flip
+  negation_window_tokens: 3
+  negation_words:
+    - "not"
+    - "no"
+    - "never"
+    - "neither"
+    - "nor"
+    - "hardly"
+    - "barely"
+    - "scarcely"
+    - "cannot"
+    - "none"
+    - "nothing"
+    - "nowhere"
+
+finbert:
+  model_id: "ProsusAI/finbert"
+  # Full 40-character git commit SHA — loading fails if SHA does not match
+  model_sha: "4556d13015211d73dccd3fdd39d39232506f3e43"
+  seed: 42
+  batch_size: 32
+  max_length: 512
+  # One-device policy: cpu or cuda:0 (no multi-GPU)
+  device: "cpu"
+  truncation: true

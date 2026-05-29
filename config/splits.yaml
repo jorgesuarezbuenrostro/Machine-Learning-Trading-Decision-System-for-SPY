@@ -1,0 +1,5 @@
+min_train_days: 504     # ~2 trading years
+test_fold_days: 63      # ~1 trading quarter
+embargo_days: 10        # trading days between train_end and test_start
+refit_frequency: M      # monthly fold advancement
+expanding: true         # expanding window; train_start fixed at window_start

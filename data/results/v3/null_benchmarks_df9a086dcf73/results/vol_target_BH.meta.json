@@ -1,0 +1,9 @@
+{
+  "label": "vol_target_BH",
+  "period_start": "2002-11-13",
+  "period_end": "2016-12-29",
+  "n_days": 3557,
+  "run_hash": "ca056a9b2f1fefbe",
+  "roundtrip_bps": 5.0,
+  "initial_capital": 1.0
+}

@@ -1,0 +1,9 @@
+{
+  "label": "technical_macro_regime__logistic_regression_10.0bps",
+  "period_start": "2022-04-18",
+  "period_end": "2025-09-25",
+  "n_days": 744,
+  "run_hash": "4b865261e28adde5",
+  "roundtrip_bps": 10.0,
+  "initial_capital": 1.0
+}

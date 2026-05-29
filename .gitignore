@@ -1,0 +1,54 @@
+# Virtual environment
+.venv/
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# Test / lint caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Data directories — contents gitignored, .gitkeep tracked
+data/raw/*
+!data/raw/.gitkeep
+data/clean/*
+!data/clean/.gitkeep
+data/features/*
+!data/features/.gitkeep
+data/splits/*
+!data/splits/.gitkeep
+
+# State — contents gitignored, .gitkeep tracked
+state/*
+!state/.gitkeep
+
+# Reports — markdown content gitignored, .gitkeep tracked
+reports/*.md
+!reports/reddit_feasibility.md
+
+# Environment secrets — .env.example is committed; .env is not
+.env
+
+# V1 source CSV — large, local-only; path configured in config/data.yaml
+data/*.csv
+
+# Claude Code
+.claude/
+
+# Windows artifacts
+Thumbs.db
+Desktop.ini
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo

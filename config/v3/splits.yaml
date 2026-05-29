@@ -1,0 +1,5 @@
+min_train_days: 504
+test_fold_days: 63
+embargo_days: 10
+refit_frequency: M
+expanding: true

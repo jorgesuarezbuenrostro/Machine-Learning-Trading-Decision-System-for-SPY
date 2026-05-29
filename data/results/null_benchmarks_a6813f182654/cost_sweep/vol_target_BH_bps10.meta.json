@@ -1,0 +1,9 @@
+{
+  "label": "vol_target_BH_bps10",
+  "period_start": "2020-03-27",
+  "period_end": "2025-09-29",
+  "n_days": 1384,
+  "run_hash": "e23f9a0258468c9e",
+  "roundtrip_bps": 10.0,
+  "initial_capital": 1.0
+}

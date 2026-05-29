@@ -1,0 +1,12 @@
+cell_id,feature_set,model,status,sharpe_10bps,sharpe_delta_10bps
+H1,technical,logistic_regression,completed,1.3751207889611594,0.28487530408500583
+H2,technical,random_forest,completed,0.3335898256547911,-0.7566556592213625
+H3,technical,lightgbm,completed,-0.5037270778369093,-1.5939725627130628
+H4,technical_macro_regime,logistic_regression,completed,0.8599996451443606,-0.23024583973179302
+H5,technical_macro_regime,random_forest,completed,1.1451726418793553,0.05492715700320172
+H6,technical_macro_regime,lightgbm,completed,0.5641252110439541,-0.5261202738321995
+H7,technical_macro_regime_sentiment,logistic_regression,skipped_sentiment_not_approved,,
+H8,technical_macro_regime_sentiment,random_forest,skipped_sentiment_not_approved,,
+H9,technical_macro_regime_sentiment,lightgbm,skipped_sentiment_not_approved,,
+H10,n/a,persistence_null,completed,,
+H11,n/a,turnover_matched_random_null,completed,,

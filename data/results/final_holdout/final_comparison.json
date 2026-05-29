@@ -1,0 +1,37 @@
+{
+  "holdout_mode": "diagnostic_audit",
+  "deployment_claim_allowed": false,
+  "cost_bps": 10.0,
+  "n_holdout_days": 123,
+  "vol_bh": {
+    "sharpe": -1.2223267729378173,
+    "annualized_return": -0.1721956966579572,
+    "max_drawdown": -0.09279403549858882
+  },
+  "persistence_null": {
+    "sharpe": -2.1714033322846045,
+    "annualized_return": -0.202431750578841,
+    "max_drawdown": -0.11364612777503258
+  },
+  "ml_strategy": {
+    "sharpe": -0.20181223000339538,
+    "annualized_return": -0.014930315691101592,
+    "max_drawdown": -0.036088834971750944
+  },
+  "delta_sharpe_vs_vol_bh": 1.020514542934422,
+  "bootstrap": {
+    "sharpe_delta_observed": 1.1044270798765903,
+    "bootstrap_ci_lower_95": -4.022135632157284,
+    "bootstrap_ci_upper_95": 7.2681467753451825,
+    "two_sided_p_value": 0.6972,
+    "ci_lower_positive": false
+  },
+  "random_null": {
+    "random_null_n_paths": 5000,
+    "random_null_mean_sharpe": -0.7454944386177192,
+    "random_null_p95_sharpe": 0.903390350645864,
+    "ml_sharpe_percentile_in_random": 75.54620164361594
+  },
+  "significant_improvement": false,
+  "audit_only_note": "Audit-only \u2014 not a deployment claim."
+}

@@ -1,0 +1,34 @@
+{
+  "holdout_mode": "diagnostic_audit",
+  "audit_only": true,
+  "deployment_claim_allowed": false,
+  "ml_predictions_exist": true,
+  "model_type": "logistic_regression",
+  "feature_set": "technical",
+  "best_params": {
+    "C": 0.1,
+    "l1_ratio": 0.75
+  },
+  "best_threshold": 0.525,
+  "holdout_start": "2025-10-01",
+  "holdout_end": "2026-03-30",
+  "n_holdout_rows": 124,
+  "ml_sharpe": -0.20181223000339538,
+  "bh_sharpe": -1.2223267729378173,
+  "persistence_null_sharpe": -2.1714033322846045,
+  "delta_sharpe_vs_vol_bh": 1.020514542934422,
+  "cost_bps": 10.0,
+  "bootstrap": {
+    "sharpe_delta_observed": 1.1044270798765903,
+    "bootstrap_ci_lower_95": -4.022135632157284,
+    "bootstrap_ci_upper_95": 7.2681467753451825,
+    "two_sided_p_value": 0.6972,
+    "ci_lower_positive": false
+  },
+  "random_null": {
+    "random_null_n_paths": 5000,
+    "random_null_mean_sharpe": -0.7454944386177192,
+    "random_null_p95_sharpe": 0.903390350645864,
+    "ml_sharpe_percentile_in_random": 75.54620164361594
+  }
+}

@@ -1,0 +1,34 @@
+crisis_regime:
+  dd_threshold: -0.20
+  pre_window_peak_lookup:
+    value: 96.7170
+    asset: SPY
+    series: spy_close (auto-adjusted via yfinance auto_adjust=True)
+    peak_date: "2000-03-24"
+    lookup_date: "2026-05-22"
+    source: yfinance one-time query, dot-com cycle peak before V3 window start
+    rationale: |
+      The V3 trainable window begins 2002-11-13, already post-dot-com-crash.
+      Without a pre-window peak seed, crisis_regime would treat 2002-11-13
+      closing price as the peak and miss the ongoing crash recovery entirely.
+      The dot-com ATH (approx. March 2000) is required so that the algorithm
+      correctly detects the trough-to-recovery arc of the 2000-2002 bear market.
+      Reproducibility: run scripts/lookup_pre_window_peak_v3.py to regenerate.
+
+vix_tercile:
+  cold_start_days: 60
+
+high_vix_flag:
+  threshold_z: 1.0
+  cold_start_days: 60
+
+oil_spike_flag:
+  threshold_5d: 0.05
+
+move_stress_flag:
+  threshold_z: 1.0
+
+spy_trend:
+  ma_window: 200
+  slope_window: 20
+  cold_start_days: 220

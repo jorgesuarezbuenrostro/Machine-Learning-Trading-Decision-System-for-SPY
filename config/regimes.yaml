@@ -1,0 +1,41 @@
+crisis_regime:
+  dd_threshold: -0.20
+  pre_window_peak_lookup:
+    value: 309.198
+    asset: SPY
+    series: spy_close (auto-adjusted via yfinance auto_adjust=True)
+    peak_date: "2020-02-19"
+    lookup_date: "2026-05-19"
+    source: yfinance one-time query, cross-checked against published SPY all-time-high records
+    rationale: |
+      The trainable window begins 2020-03-27, already mid-COVID-drawdown.
+      The crisis_regime function requires an expanding-window peak to compute
+      drawdown, but the in-window expanding peak at t=0 is spy_close[0] itself
+      — roughly 30% below the true pre-window peak. Without this seed, the
+      algorithm would not detect drawdown from a peak it cannot see, and would
+      miss the COVID episode entirely.
+
+      The single scalar is the minimum information needed. A full data-window
+      extension into Phase A would be disproportionate to the surgical
+      requirement.
+
+      Verification: this value was looked up via yfinance on lookup_date.
+      Reproducibility: run scripts/lookup_pre_window_peak.py to regenerate.
+
+vix_tercile:
+  cold_start_days: 60
+
+high_vix_flag:
+  threshold_z: 1.0
+  cold_start_days: 60
+
+oil_spike_flag:
+  threshold_5d: 0.05
+
+move_stress_flag:
+  threshold_z: 1.0
+
+spy_trend:
+  ma_window: 200
+  slope_window: 20
+  cold_start_days: 220

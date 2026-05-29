@@ -1,0 +1,41 @@
+
+V2 vs V3: Why Extended History Failed
+
+KEY FINDING: V3 trained on 2002-2016, tested on 2017-2020 (4-year gap, different regime).
+V2 trained on 2020-2025, tested on 2025-2026 (contiguous, same regime).
+
+ROOT CAUSE #1 (85% confidence): TRAINING-HOLDOUT REGIME MISMATCH
+- V3 training dominated by 2008 financial crisis (extreme regime)
+- V3 holdout (2017-2020) is Goldilocks period: no crisis, steady growth
+- Models learn crisis-response patterns -> don't trigger in non-crisis holdout -> underperform
+- Evidence: All macro features worse in V3 (trained on 2008, no 2008 in holdout)
+
+ROOT CAUSE #2 (75% confidence): FEATURE NON-STATIONARITY
+- VIX, bonds, regime flags behaved differently in 2002-2016 vs 2017-2020
+- Policy changes (QE3 ended 2014, rates raised 2015-18) shifted relationships
+- Macro feature degradation: -0.22 to -0.29 Sharpe vs technical baseline
+- V3's added features (MOVE, QQQ, regimes) all degraded performance
+
+ROOT CAUSE #3 (70% confidence): OVERFITTING TO 2008
+- 2008 is the single dominant signal source in V3's training data
+- Extreme volatility, correlations -> 1.0, leverage constraints
+- When holdout shows "normal market," overfit patterns fail
+- Example: Learned "VIX > 30 -> sell" but VIX rarely > 30 in 2017-2020
+
+ROOT CAUSE #4 (65% confidence): MARKET STRUCTURE EVOLUTION
+- Trading, leverage, passive flows fundamentally changed 2002 -> 2020
+- 2008: Human traders, high leverage; 2020: Algorithmic, passive dominance
+- SPY composition changed: more tech-heavy, FAANG concentration
+- Same technical patterns don't work across market structure eras
+
+ROOT CAUSE #5 (55% confidence): CURSE OF DIMENSIONALITY
+- V3: 69 features, 2600 samples; V2: 50 features, 1300 samples
+- Effective degrees of freedom similar, but V3's extra features are NOISE
+- Adding macro features hurt performance (-17.5% degradation)
+- More data + weaker signal = worse generalization
+
+LESSON FOR V4+:
+- Longer training history != better unless data is from SAME ERA as holdout
+- Macro features from crisis periods don't generalize to calm periods
+- Recency bias is actually a feature, not a bug, in finance
+- Better to use shorter, recent data than longer, multi-regime data

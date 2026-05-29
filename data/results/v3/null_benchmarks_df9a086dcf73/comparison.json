@@ -1,0 +1,93 @@
+{
+  "benchmark_label": "vol_target_BH",
+  "benchmark_metrics": {
+    "label": "vol_target_BH",
+    "period_start": "2002-11-13",
+    "period_end": "2016-12-29",
+    "n_days": 3557,
+    "ann_return": 0.09628863691452083,
+    "ann_vol": 0.14887251337667287,
+    "sharpe": 0.6467858621483346,
+    "sortino": 0.9003984516146231,
+    "max_drawdown": -0.3605391431283934,
+    "calmar": 0.26706846884647695,
+    "hit_rate": 0.5350014056789429,
+    "exposure": 0.9943772842282823,
+    "ann_turnover": 3.5024453603143413
+  },
+  "benchmark_sharpe_ci": [
+    0.6922698132383195,
+    -5.337842333854815,
+    8.23056371484125
+  ],
+  "challengers": [
+    {
+      "label": "buy_and_hold",
+      "metrics": {
+        "label": "buy_and_hold",
+        "period_start": "2002-11-13",
+        "period_end": "2016-12-29",
+        "n_days": 3557,
+        "ann_return": 0.09011492660183729,
+        "ann_vol": 0.1847940401397248,
+        "sharpe": 0.4876506111003385,
+        "sortino": 0.6913506647994451,
+        "max_drawdown": -0.5542289030729635,
+        "calmar": 0.16259514092857366,
+        "hit_rate": 0.5394995782963171,
+        "exposure": 1.0,
+        "ann_turnover": 0.07084621872364352
+      },
+      "sharpe_ci": [
+        0.559577324879875,
+        -4.9086425459892995,
+        8.509194508745836
+      ],
+      "sharpe_difference_ci": [
+        -0.1326924883584445,
+        -0.23917795298919936,
+        0.998584426678428,
+        0.5668
+      ],
+      "information_ratio": -0.04319923171912616,
+      "daily_return_correlation": 0.8628994064566926
+    },
+    {
+      "label": "persistence_5d",
+      "metrics": {
+        "label": "persistence_5d",
+        "period_start": "2002-11-13",
+        "period_end": "2016-12-29",
+        "n_days": 3557,
+        "ann_return": 0.004538629086683121,
+        "ann_vol": 0.09803300783215531,
+        "sharpe": 0.04629694821211462,
+        "sortino": 0.06324517565009782,
+        "max_drawdown": -0.3059701602835563,
+        "calmar": 0.01483356769979455,
+        "hit_rate": 0.30559460219285917,
+        "exposure": 0.5785774529097554,
+        "ann_turnover": 58.834529401885774
+      },
+      "sharpe_ci": [
+        0.09529102702797047,
+        -6.520041375302834,
+        7.321884125373488
+      ],
+      "sharpe_difference_ci": [
+        -0.596978786210349,
+        -5.813565046580371,
+        3.6994614104262107,
+        0.5912
+      ],
+      "information_ratio": -0.8492168721211216,
+      "daily_return_correlation": 0.6583675079995094
+    }
+  ],
+  "bootstrap_meta": {
+    "expected_block_length": 10,
+    "n_resamples": 10000,
+    "seed": 2026,
+    "alpha": 0.05
+  }
+}

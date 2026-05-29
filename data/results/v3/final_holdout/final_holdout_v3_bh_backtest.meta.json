@@ -1,0 +1,9 @@
+{
+  "label": "vol_bh_v3_holdout",
+  "period_start": "2017-01-03",
+  "period_end": "2020-03-24",
+  "n_days": 811,
+  "run_hash": "f76edfcf232498bf",
+  "roundtrip_bps": 0.0,
+  "initial_capital": 1.0
+}

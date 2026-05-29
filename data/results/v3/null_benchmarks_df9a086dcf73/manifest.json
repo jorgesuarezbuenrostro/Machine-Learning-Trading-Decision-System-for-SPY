@@ -1,0 +1,18 @@
+{
+  "comparison.json": "e9a67df0e24164d4e36106067c5c9ee05827debfcfaeacbd4f545f4f9844ce5e",
+  "cost_sweep/vol_target_BH_bps0.meta.json": "993d7e9e681946532fa5a7808f8aa55089c2b08209f5e98104ec37e7f08a6d31",
+  "cost_sweep/vol_target_BH_bps0.parquet": "f55356f0f4c84751711052ef2e79b6d9583d0731c128e9a2c296847e50b5179c",
+  "cost_sweep/vol_target_BH_bps10.meta.json": "8c3f95e2bc2bec4c3ebef3a19b75b91eff9578e0e7c7f80db9997d9adf5384a5",
+  "cost_sweep/vol_target_BH_bps10.parquet": "73f02f9446189bd64b5b24f7af55c30fea1b6deb90e64b0c0347b20a4ce466ef",
+  "cost_sweep/vol_target_BH_bps25.meta.json": "dd5f76d0161a6072a5e00d808e395f8c64e4551633184c54fd7adc872696317e",
+  "cost_sweep/vol_target_BH_bps25.parquet": "d9144e9b3d11c03ddf94f5e4e02894d0fdfe20befacd8d86b89336762e084f6e",
+  "cost_sweep/vol_target_BH_bps5.meta.json": "6df5d62c93f040e7fccae94b447c4576c995df894d05c99d5a4f4a23cd95bb1a",
+  "cost_sweep/vol_target_BH_bps5.parquet": "687602142f3700e4b5d9e2eae9532603985aa9209cd5b24b990ecedd83eece46",
+  "regime_metrics.json": "377b6761a11bf698899e8b1b168416cf5c606215347e22214c5feee9820e0766",
+  "results/buy_and_hold.meta.json": "3e9d3366b00176b725c17e7e3cd87f5d2ec0e0b5a00a17938ea3fa6e4911ff52",
+  "results/buy_and_hold.parquet": "18c3765178083d7263b220b7af4e19532d8cfd62e20bd407da8b91e9fe36921a",
+  "results/persistence_5d.meta.json": "8022eeed92058fb1e99ee959226a845ff4f658c5c6a2cc27bcabb3bb7ea12b29",
+  "results/persistence_5d.parquet": "76e443e70eccc7ed33c4e5b1f619d7c535a0dc83651944e077bc41bfd0e822d6",
+  "results/vol_target_BH.meta.json": "e99b43109bfd18397592f50e5f7558316d843b5c875138d66c9394e8a37c7a79",
+  "results/vol_target_BH.parquet": "687602142f3700e4b5d9e2eae9532603985aa9209cd5b24b990ecedd83eece46"
+}

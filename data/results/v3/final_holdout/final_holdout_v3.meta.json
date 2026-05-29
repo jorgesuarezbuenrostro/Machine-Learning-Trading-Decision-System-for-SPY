@@ -1,0 +1,12 @@
+{
+  "holdout_mode": "benchmark_only_audit",
+  "audit_only": true,
+  "deployment_claim_allowed": false,
+  "ml_predictions_exist": false,
+  "holdout_start": "2017-01-01",
+  "holdout_end": "2020-03-25",
+  "n_holdout_rows": 812,
+  "bh_sharpe": 0.6764746276355597,
+  "persistence_null_sharpe": 1.1609918593506736,
+  "cost_bps": 10.0
+}

@@ -1,0 +1,18 @@
+window_start: 2002-11-13
+window_end: 2020-03-26
+holdout_start: 2017-01-01
+
+allow_yfinance_move: true
+
+symbols:
+  spy: SPY
+  vix: ^VIX
+  qqq: QQQ
+  oil: CL=F
+  tlt: TLT
+  move: ^MOVE
+
+frequency: B
+
+fred_series:
+  - DGS10

@@ -1,0 +1,9 @@
+{
+  "label": "buy_and_hold",
+  "period_start": "2002-11-13",
+  "period_end": "2016-12-29",
+  "n_days": 3557,
+  "run_hash": "44d6c3abdf3c34fe",
+  "roundtrip_bps": 0.0,
+  "initial_capital": 1.0
+}

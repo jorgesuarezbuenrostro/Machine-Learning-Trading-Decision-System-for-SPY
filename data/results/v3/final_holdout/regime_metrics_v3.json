@@ -1,0 +1,49 @@
+{
+  "holdout_mode": "benchmark_only_audit",
+  "ml_predictions_exist": false,
+  "n_total_holdout_days": 811,
+  "regimes": {
+    "crisis": {
+      "bh": {
+        "n": 9,
+        "suppressed": true,
+        "reason": "n=9 < 15"
+      },
+      "note": "Holdout crisis-regime sample was insufficient for reliable estimation."
+    },
+    "non_crisis": {
+      "bh": {
+        "n": 802,
+        "sharpe": 0.7208075001106597,
+        "mean_return": 0.0004480041398238236,
+        "hit_rate": 0.5648379052369077,
+        "max_drawdown": -0.18599969699413815
+      }
+    },
+    "trend_bull": {
+      "bh": {
+        "n": 769,
+        "sharpe": 0.6169307943373163,
+        "mean_return": 0.0003943478426636852,
+        "hit_rate": 0.5656697009102731,
+        "max_drawdown": -0.20748548079549622
+      }
+    },
+    "trend_bear": {
+      "bh": {
+        "n": 42,
+        "sharpe": 1.7905361522024634,
+        "mean_return": 0.001037722288375131,
+        "hit_rate": 0.5714285714285714,
+        "max_drawdown": -0.051319304580279446
+      }
+    },
+    "trend_unknown": {
+      "bh": {
+        "n": 0,
+        "suppressed": true,
+        "reason": "n=0 < 15"
+      }
+    }
+  }
+}

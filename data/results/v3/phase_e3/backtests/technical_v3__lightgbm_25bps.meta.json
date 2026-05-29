@@ -1,0 +1,9 @@
+{
+  "label": "technical_v3__lightgbm_25.0bps",
+  "period_start": "2004-12-15",
+  "period_end": "2016-12-27",
+  "n_days": 2590,
+  "run_hash": "9a0a7d37ad192e55",
+  "roundtrip_bps": 25.0,
+  "initial_capital": 1.0
+}

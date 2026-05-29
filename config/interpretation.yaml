@@ -1,0 +1,10 @@
+permutation_importance:
+  n_repeats: 10
+  random_state: 2026
+feature_importance_methods:
+  logistic_regression: elastic_net_coefficients
+  random_forest: permutation
+  lightgbm: permutation
+sign_convention: positive_delta_is_important
+# delta_metric = baseline_fold_metric - permuted_fold_metric
+# Positive = feature contributes to Sharpe; negative = feature hurts
