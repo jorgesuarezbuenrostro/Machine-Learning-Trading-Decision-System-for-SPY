@@ -1,4 +1,4 @@
-# Phase C — Claude Code Task Instructions (v1.1, Consolidated)
+# Phase C — AI-Assisted Task Instructions (v1.1, Consolidated)
 
 **Project:** DAMO-699 Capstone — SPY Trading Decision System V2
 **Phase:** C (Features, Targets, Leakage Harness) — Weeks 5–6 (slip to week 7 acceptable; leakage takes precedence over schedule)
@@ -200,13 +200,13 @@ python scripts/verify_phase.py --task C1
       approved_on: <ISO date>
   ```
 
-  **What Claude Code should NOT do** when these features hit soft-warn:
+  **What the AI-assisted workflow should NOT do** when these features hit soft-warn:
   - Weaken the feature (e.g., shift by an extra day) to push correlation below threshold.
   - Remove the feature.
   - Lower the soft-warn threshold.
   - Submit an override with a generic "this is fine" justification.
 
-  **What Claude Code SHOULD do:**
+  **What the AI-assisted workflow SHOULD do:**
   - Write a substantive justification per the template, citing the leakage-harness checks that DID pass.
   - If the feature hits soft-warn AND fails any of the other leakage checks (future-invariance, negative-shift), reject the override and treat as a hard fail.
   - Surface the expected-override list to the human reviewer at the Phase C exit checklist for sign-off.
@@ -282,7 +282,7 @@ python scripts/verify_phase.py --task C1
 - [ ] `audit_target_correlation` raises if fewer than 100 non-NaN feature-target pairs.
 - [ ] `audit_negative_shifts` returns the line numbers and file paths of grep matches; passes (empty list) when no matches.
 - [ ] `LeakageError` messages include feature name and check type.
-- [ ] `config/feature_overrides.yaml` initially contains expected-override entries for `return_1d`, `return_5d`, `ema9_above_ma20`, `bullish_ma_stack`. Each has a substantive justification matching the template above. `approved_by` and `approved_on` populated by Claude Code with human reviewer name and ISO date at C2 sign-off.
+- [ ] `config/feature_overrides.yaml` initially contains expected-override entries for `return_1d`, `return_5d`, `ema9_above_ma20`, `bullish_ma_stack`. Each has a substantive justification matching the template above. `approved_by` and `approved_on` populated through the AI-assisted workflow with human reviewer name and ISO date at C2 sign-off.
 - [ ] `tests/fixtures/real_panel_slice.parquet` exists, is committed, and is loaded by `real_panel_slice` pytest fixture without error.
 - [ ] The fixture covers 2020-03-15 to 2020-04-15 and contains all SPY/VIX/USO/MOVE/TLT columns from the clean panel.
 - [ ] Regeneration script `scripts/_generate_test_fixture.py` is committed and re-runnable.
@@ -429,7 +429,7 @@ python scripts/verify_phase.py --task C4
       asset: SPY
       series: spy_close (auto-adjusted via yfinance auto_adjust=True)
       peak_date: 2020-02-19
-      lookup_date: <populated by Claude Code on first run>
+      lookup_date: <populated during the first run>
       source: yfinance one-time query, cross-checked against published SPY all-time-high records
       rationale: |
         The trainable window begins 2020-03-27, already mid-COVID-drawdown.
@@ -863,7 +863,7 @@ Before signing off on Phase C and starting Phase D:
 - No regime-conditional model evaluation. Phase F (uses Phase C's regime labels via the contract from Phase B B-D10).
 - **No modifications to Phase A or Phase B modules.** The pre-window peak is supplied via config, not via data-pipeline changes.
 
-If at the Phase C → D boundary Claude Code proposes to "start scoring sentiment with FinBERT since the contracts are ready," refuse. Phase D has its own pre-flight decisions (GDELT API behavior, Reddit data sourcing, FinBERT version pinning) that must be locked first.
+If at the Phase C → D boundary the AI-assisted workflow proposes to "start scoring sentiment with FinBERT since the contracts are ready," refuse. Phase D has its own pre-flight decisions (GDELT API behavior, Reddit data sourcing, FinBERT version pinning) that must be locked first.
 
 ---
 
