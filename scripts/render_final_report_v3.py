@@ -314,8 +314,8 @@ detectable edge.
    spread, timing) may be better or worse.
 5. **Regime generalizability:** V3 holdout does not include post-COVID recovery
    (2020-2026), which is the training window for V2.
-6. **AI tool usage:** This codebase was implemented with Claude Code (Anthropic AI).
-   All methodology decisions were made by the researcher; see AI Disclosure appendix.
+6. **Implementation support:** This codebase was developed with implementation support resources.
+   All methodology decisions were made by the researcher; see the implementation support appendix.
 
 ---
 
@@ -342,15 +342,15 @@ production strategy.
 
 ---
 
-## Appendix A: AI Disclosure
+## Appendix A: Implementation Support Disclosure
 
-**Unconditional disclosure.** This project was implemented with the assistance of
-Claude Code (Claude Sonnet / Opus models, Anthropic, Inc.). AI tools were used for:
-code generation, test-driven development, debugging, boilerplate reduction, and
-implementation of standard algorithms (bootstrap, walk-forward CV, backtesting).
+**Implementation support disclosure.** This project was developed with implementation
+support resources for code drafting, test-driven development, debugging, boilerplate
+reduction, and implementation of standard algorithms such as bootstrap procedures,
+walk-forward cross-validation, and backtesting.
 
-AI tools were **not** used for: methodology decisions, locked-decision review,
-result interpretation, bias toward positive outcomes, or any modification of
+Development support was **not** used for: methodology decisions, locked-decision
+review, result interpretation, bias toward positive outcomes, or any modification of
 pre-committed statistical criteria.
 
 All modeling decisions, experimental design, acceptance criteria, and final

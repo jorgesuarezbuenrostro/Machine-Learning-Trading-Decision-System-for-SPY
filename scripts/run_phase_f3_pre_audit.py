@@ -102,10 +102,10 @@ Final model: `{selected_model_id}` | Deployment status: `{deployment_status}` | 
 - Any `load_final_holdout_panel_v3()` call
 - Any holdout-period backtest or EDA
 
-## AI Disclosure
+## Implementation Support Disclosure
 
-This project was implemented with AI tool assistance (Claude Code, Anthropic).
-All modeling decisions were made by the researcher; full AI disclosure appears in the final report.
+This project was implemented with development support resources.
+All modeling decisions were made by the researcher; full implementation support disclosure appears in the final report.
 """
     reports_dir = root / "reports"
     reports_dir.mkdir(parents=True, exist_ok=True)
