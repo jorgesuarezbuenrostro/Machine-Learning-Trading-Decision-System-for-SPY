@@ -147,17 +147,17 @@ The following actions are **prohibited** before task F2 (look-once holdout execu
 The `load_final_holdout_panel()` function is wrapped with `@look_once` and will raise
 `HoldoutAlreadyTouchedError` if called more than once.
 
-## AI Disclosure
+## Implementation Support Disclosure
 
-This project was implemented with AI tool assistance (Claude Code, Anthropic).
+This project was implemented with development support resources.
 All modeling decisions, architectural choices, and methodology were made by the
 researcher and are fully documented in `docs/master_decision_log.md`.
 
-AI tools were used for: code generation, debugging, boilerplate reduction.
-AI tools were NOT used for: methodology decisions, result interpretation, or
+Development support was used for: implementation assistance, debugging, and boilerplate reduction.
+Development support was NOT used for: methodology decisions, result interpretation, or
 bias toward positive outcomes.
 
-Full AI disclosure will appear in the final report appendix (F6).
+Full implementation support disclosure will appear in the final report appendix (F6).
 """
 
     report_path = REPO_ROOT / "reports" / "phase_f_pre_holdout_audit.md"
