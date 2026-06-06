@@ -6,6 +6,14 @@ A fully reproducible, walk-forward-validated, multi-source ML trading decision s
 using strictly free data sources. This repository implements the full research pipeline from
 data ingestion through final holdout evaluation.
 
+## Capstone Evolution Roadmap
+
+| Phase | Objective |
+|---------|---------|
+| Phase 1 | Initial proof of concept integrating technical, macroeconomic, and sentiment dimensions |
+| Phase 2 | Feature engineering improvements and enhanced validation |
+| Phase 3 | Long-term robustness assessment and final evaluation ← Current Repository |
+
 ## Relationship to Previous Phases
 
 Version 3 represents the final validation stage of the Capstone project.
@@ -13,6 +21,8 @@ Version 3 represents the final validation stage of the Capstone project.
 Models and insights developed during Phases 1 and 2 were evaluated using an extended historical period and additional robustness tests to determine whether earlier findings generalized across market regimes.
 
 This phase focuses on long-term validation rather than model optimization.
+
+The objective was to determine whether the performance improvements observed in earlier phases remained statistically robust across extended market history and multiple market regimes.
 
 ## Research Question
 
