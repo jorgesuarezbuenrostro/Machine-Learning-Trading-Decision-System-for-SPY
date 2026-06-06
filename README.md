@@ -6,6 +6,14 @@ A fully reproducible, walk-forward-validated, multi-source ML trading decision s
 using strictly free data sources. This repository implements the full research pipeline from
 data ingestion through final holdout evaluation.
 
+## Relationship to Previous Phases
+
+Version 3 represents the final validation stage of the Capstone project.
+
+Models and insights developed during Phases 1 and 2 were evaluated using an extended historical period and additional robustness tests to determine whether earlier findings generalized across market regimes.
+
+This phase focuses on long-term validation rather than model optimization.
+
 ## Research Question
 
 > Does a multi-source ML signal, deployed as a vol-targeted long/cash SPY strategy under
