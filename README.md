@@ -1,4 +1,4 @@
-# SPY Trading Decision System V2
+# SPY Trading Decision System V3
 
 **DAMO-699 Capstone — Graduate Analytics Program**
 
