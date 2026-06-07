@@ -24,6 +24,20 @@ This phase focuses on long-term validation rather than model optimization.
 
 The objective was to determine whether the performance improvements observed in earlier phases remained statistically robust across extended market history and multiple market regimes.
 
+## Final Validation Findings
+
+Phase 3 evaluated the robustness of the trading decision framework using an extended historical period and additional out-of-sample testing.
+Although earlier phases demonstrated promising tactical performance under certain market conditions, the extended evaluation did not provide sufficient evidence to support production deployment.
+
+The results suggest that:
+
+- Short-term performance improvements did not consistently generalize across extended long historical periods.
+- Additional data and extended testing periods did not necessarily produce stronger predictive signals.
+- Risk-adjusted performance remained highly dependent on market regime conditions.
+- Robust validation is essential before deploying machine-learning models in financial markets.
+
+The final recommendation was not to deploy the model in its current form and to focus future work on alternative features, longer sentiment histories, and additional market regime analysis.
+
 ## Research Question
 
 > Does a multi-source ML signal, deployed as a vol-targeted long/cash SPY strategy under
