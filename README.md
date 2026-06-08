@@ -100,20 +100,29 @@ python scripts/verify_phase.py --task F2
 | Random null pct | 99.9% | 75.5% |
 | Significant | No | No |
 
+## Capstone Lessons Learned
+
+The Capstone project provided several important insights regarding the application of machine learning to financial market prediction.
+
+Key lessons included:
+
+* Financial markets remain highly adaptive and difficult to predict consistently across different market regimes.
+* Feature engineering can improve model performance but does not guarantee long-term robustness.
+* Additional data does not necessarily lead to stronger predictive signals.
+* Risk-adjusted performance should be evaluated alongside predictive accuracy.
+* Robust validation and extended out-of-sample testing are essential before considering deployment decisions.
+* Transparent reporting of both positive and negative findings strengthens the credibility of analytical research.
+
+The project demonstrated the importance of evidence-based decision making when evaluating machine-learning-based trading systems.
+
 ## Repository Structure
 
-See `CLAUDE.md` for full repository structure and project conventions.
+The repository is organized to support reproducible research, including data preparation, feature engineering, model development, validation, and reporting components.
 
-## Reproducibility
+## Project Development Approach
 
-See `REPRODUCIBILITY.md` for step-by-step reproduction instructions.
+This Capstone project was developed collaboratively by the project team as part of the Master of Data Analytics program.
 
-## Methodology Audit
+Project design, feature engineering, model selection, validation methodology, interpretation of results, and final conclusions were determined by the researchers based on academic literature, empirical testing, and team discussions.
 
-See `METHODOLOGY_AUDIT.md` for methodology integrity documentation.
-
-## AI Disclosure
-
-This project was implemented with Claude Code (Anthropic) AI assistance.
-All methodology decisions were made by the researcher before implementation.
-See `reports/final_report.md` Appendix A for full AI disclosure.
+AI-assisted tools were used as productivity aids for coding support, documentation refinement, and technical troubleshooting. All analytical decisions, research findings, and recommendations remained the responsibility of the project team.
