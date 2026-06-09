@@ -1,6 +1,6 @@
 # Phase B — Claude Code Task Instructions (Final, Consolidated)
 
-**Project:** DAMO-699 Capstone — SPY Trading Decision System V2
+**Project:** DAMO-699 Capstone — SPY Trading Decision System V3
 **Phase:** B (Evaluation Infrastructure) — Weeks 3–4
 **Scope:** Strategy engine, metrics, three-way comparison, null models, block bootstrap, calibration utilities, reporting skeleton, three-null demo report
 **Exit gate:** `python scripts/verify_phase.py --phase B` returns 0 and produces `reports/phase_b_report.md`

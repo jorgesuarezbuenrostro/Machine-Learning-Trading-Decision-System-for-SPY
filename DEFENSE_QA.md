@@ -1,4 +1,4 @@
-# Defense Q&A — SPY Trading Decision System V2
+# Defense Q&A — SPY Trading Decision System V3
 
 ## Category 1: Leakage and Data Timing (4 questions)
 
@@ -19,22 +19,22 @@ Two mechanisms: (1) `data/results/holdout_access.log` is a git-tracked JSONL fil
 **Q5. Why use stationary block bootstrap instead of a simpler test like t-test?**
 Daily financial returns exhibit autocorrelation (momentum effects, volatility clustering). An i.i.d. t-test would underestimate the true variance of the Sharpe ratio estimator. The Politis-Romano stationary block bootstrap resamples contiguous blocks of returns, preserving short-term temporal structure. With expected block length of 10 days, it captures autocorrelation up to roughly 20–30 days, which is appropriate for SPY returns.
 
-**Q6. Your bootstrap CI (−4.02, +7.27) is very wide. Does that invalidate the positive ΔSharpe result?**
-The wide CI reflects the fundamental problem of 124-day holdout samples, not a flaw in the methodology. With n = 124 days and typical daily return variance for a vol-targeted strategy, the standard error of the Sharpe difference estimator is approximately 0.9–1.1 Sharpe units. A 95% CI has width ~4× the standard error, giving CI width of ~3.6–4.4. Our observed CI width of ~11.3 is consistent with this. The positive ΔSharpe (+1.02) is real evidence, but insufficient to reject H₀ at 95% confidence.
+**Q6. V3 had no ML on the holdout. Does that mean bootstrap CI is not reported?**
+Correct. V3 Phase F3 ran in `benchmark_only_audit` mode — only the vol-targeted buy-and-hold benchmark and persistence null were evaluated on the holdout. No ML model was evaluated, so there is no ΔSharpe or bootstrap CI for ML. The walk-forward results (all cells negative ΔSharpe, best cell −0.59) were sufficient to establish the null before any holdout access. V2's CI (−4.02, +7.27) was from its 124-day holdout and the V3 design deliberately avoids the small-holdout-sample problem by not deploying a model that failed walk-forward.
 
-**Q7. The random null percentile dropped from 99.9% (validation) to 75.5% (holdout). Is the signal decaying?**
-Two explanations are possible and we cannot fully distinguish them. First, genuine regime shift: the Oct 2025–Mar 2026 period was uniformly bearish (100% bull-trend regime by Phase C labels, yet negative Sharpe), suggesting different market dynamics than training. Second, statistical noise: with only 124 holdout days, the random null distribution itself is noisier (5,000 paths × 124-day returns). The high validation-period percentile (99.9% over 745 days) provides stronger evidence of signal structure than the holdout result alone.
+**Q7. In V3, all cells had negative ΔSharpe in walk-forward. How does that compare to V2?**
+V2 had a diagnostic challenger (H1: LR + technical, ΔSharpe +1.16 in validation, +1.02 in holdout) that showed positive signal but failed the CI threshold. V3's walk-forward result is a cleaner null: all 6 cells negative (best: −0.59 for H2 RF+technical), no positive ΔSharpe at all. The random null percentile is therefore not reported for V3 at the holdout level since no ML model was evaluated. The V3 null is established entirely at the walk-forward level.
 
-**Q8. Why 13 outer folds? What's the effect of fold count on your results?**
-With a 5-year trainable window and ~3-month test folds, 13 folds provide approximately 745 OOS days (with some variation due to calendar). Fewer folds would mean larger individual test sets but fewer evaluation points; more folds would mean shorter test periods that may not be long enough for meaningful backtest. Monthly refit is standard in institutional systematic strategies. Sensitivity to fold count was not formally tested, which is a limitation.
+**Q8. Why 45 outer folds in V3? What's the effect of fold count on your results?**
+V3 uses a 14-year trainable window (2002–2016) with monthly refit and ~3-month test folds, yielding approximately 45 outer folds. V2 had 13 folds over its 5.5-year window. More folds provide more OOS evaluation points but shorter individual test windows. The expanded fold count in V3 provides a more comprehensive walk-forward evaluation. Sensitivity to fold count was not formally tested, which is a limitation.
 
 ## Category 3: Model and Feature Interpretation (4 questions)
 
-**Q9. Which technical features drive the model's predictions?**
-From Phase E elastic-net coefficient analysis (logistic_regression importance): MA crossover gaps (ema9_ma20_gap, ma20_ma40_gap) and momentum features (return_5d, return_1d) consistently have the largest non-zero coefficients. Bollinger band width contributes as a volatility signal. The 200-day MA gap (ma40_ma200_gap) captures long-term trend. The model is essentially a momentum/trend-following signal with some volatility conditioning.
+**Q9. V3 used ~27 technical features instead of V2's 14. Did the additional features help?**
+No. V3's technical feature set adds the MA100 stack (6 features), bb_position, return_10d, and EMA9/SMA20 crossover flags to V2's baseline. The expanded technical set still produced negative ΔSharpe (H1: −0.63). V2's technical-only cell (H1, LR) had positive ΔSharpe (+1.16), suggesting the additional features did not improve and may have added noise. See `reports/phase_e3_validation_report.md` for per-cell details.
 
-**Q10. Why did adding macro and regime features (H4) hurt performance?**
-H4 (LR + Technical+Macro+Regime) produced negative ΔSharpe. Hypotheses: (a) the 20 macro features (VIX z-scores, USO/TLT/MOVE returns) add noise without incremental predictive signal for next-day SPY direction; (b) elastic-net regularization may be insufficient to select the relevant subset from 34 total features on 1,184 training rows; (c) macro signals operate at longer frequencies than our 1-day target, creating a horizon mismatch. Testing LightGBM with nonlinear interactions was excluded from the reduced matrix (after sentiment rejection).
+**Q10. Why did adding macro and regime features (H4–H6) not help in V3?**
+H4–H6 (macro+regime feature set) all produced more negative ΔSharpe than H1–H3 (technical only), with H6 (LGB+macro) at −1.04. Hypotheses: (a) 25 macro features (VIX, MOVE, TLT, CL=F, QQQ × 5 transforms) add noise without incremental daily-frequency signal; (b) macro signals operate at longer time horizons than the 1-day target; (c) even with ~3,357 training days, regularization may be insufficient to select relevant features from ~55+ total. This pattern mirrors V2's H4 result.
 
 **Q11. How does the threshold tuning work, and does it introduce bias?**
 The threshold grid [0.50, 0.525, 0.55, 0.575, 0.60] is tuned via inner CV (5 folds) inside each outer training fold. The objective is mean Sharpe difference vs vol-BH at 10 bps across inner validation folds. This is cost-aware tuning: we optimize for net-of-costs performance, not raw classification accuracy. Bias risk is controlled by: (a) tuning only on inner CV (not outer test), (b) holding the threshold grid fixed from E0 onward, and (c) evaluating final performance on data never seen during tuning.
@@ -44,14 +44,14 @@ Logistic regression is a reasonable baseline and often competitive with complex 
 
 ## Category 4: Finance and Business Decision (4 questions)
 
-**Q13. Both the ML strategy and buy-and-hold produced negative Sharpe in the holdout. Doesn't that make the comparison meaningless?**
-No. The relevant comparison is relative performance, not absolute. Both strategies operate in the same market environment. The ML strategy's Sharpe of −0.20 versus BH's −1.22 means the signal correctly identified periods to be in cash, reducing exposure during the worst down-moves. In a bear market, downside protection value is real even if both strategies lose money. The question is whether this outperformance was skill (replicable) or luck — hence the statistical tests.
+**Q13. V3's holdout was benchmark-only. What does the positive BH Sharpe (0.68) tell us?**
+The V3 holdout (2017–2020) covers a generally positive period (2018 vol spike recovery, 2019 melt-up) before the COVID crash onset. The vol-targeted BH achieved Sharpe 0.68 and persistence null 1.16, which are economically reasonable for this period. The benchmark-only result confirms the strategy framework functions correctly. The absence of ML evaluation means we cannot make skill-vs-luck arguments for any model — the walk-forward evidence established the null before holdout.
 
-**Q14. The sensitivity analysis shows break-even cost > 25 bps. Doesn't that mean the signal is robust?**
-It means the ML signal generates positive ΔSharpe even at extreme transaction cost assumptions, which is encouraging. However, cost robustness doesn't address the primary concern: the holdout has too few observations to achieve statistical significance. The break-even cost result says "the signal still beats BH at 25 bps," but the CI spans zero even at 0 bps. The problem is sample size, not transaction costs.
+**Q14. What does the V3 sensitivity analysis show?**
+V3 sensitivity analysis covers the vol-targeted benchmark across a 108-cell grid (cost_bps × vol_target × max_leverage × ewma_halflife). Since no ML was deployed, there is no ML signal sensitivity to report. The benchmark performance (Sharpe 0.68) is robust across the grid. See `reports/final_sensitivity_v3.md`. V2's break-even cost result (>25 bps) applies to V2's H1 signal and is not transferable to V3.
 
 **Q15. If you had to make a deployment decision today, what would you recommend?**
-No deployment. The diagnostic challenger shows consistent positive ΔSharpe but lacks statistical significance with current evidence. Recommendation: paper-trade H1 for 12–18 additional months, accumulating OOS evidence. Re-evaluate when cumulative OOS exceeds ~500 days. At that point, the bootstrap CI should narrow sufficiently to either confirm or reject significance. Maintain vol-targeted buy-and-hold as the primary strategy in the interim.
+No deployment. V3 confirms V2's null result with no positive walk-forward signal across 6 cells, two feature sets, three model families, and a 14-year training window. The combined V2+V3 evidence provides strong support for the null. Recommendation: maintain vol-targeted buy-and-hold. For further development, pursue V4 with alternative data families (not GDELT) or lower-frequency signals, not a V4 re-run of the same technical/macro features.
 
 **Q16. What would a significant result (CI lower > 0) have meant for deployment?**
 Even with full statistical significance, additional safeguards would be needed before live deployment: (1) live paper trading for at least 6 months to verify signal doesn't decay in production; (2) market impact modeling for position sizing (we assumed linear costs); (3) operational infrastructure (execution system, monitoring, risk controls); (4) regulatory review if institutional. The research result would have been a necessary but not sufficient condition for deployment.
@@ -67,7 +67,7 @@ Yes. The D9 gate is a pre-committed quality standard set before any data was col
 ## Category 6: Limitations and Ethics / Implementation Support (2 questions)
 
 **Q19. What is the most important limitation that future work should address?**
-Sample size. The holdout of 124 days is the primary constraint on statistical power. With typical daily return variance for a vol-targeted strategy, clearing a 95% CI at ΔSharpe = 1.0 requires approximately 400–600 OOS days. This project's 745-day validation period was borderline, and the 124-day holdout is well below the required threshold. The most impactful improvement would be extending the evaluation to a longer time period, which requires waiting or using historical backtests with properly partitioned data.
+Signal family. V3's 45-fold walk-forward with all cells negative ΔSharpe suggests the predictability limit is not primarily a data-volume problem (V2's 5.5 years vs V3's 14 years) but a signal-family problem: technical and macro daily-frequency features may not contain reliable directional signal for SPY under these model classes. Future work should address the signal family — alternative data sources, lower-frequency targets, or richer non-linear signal architectures — rather than extending training history further.
 
 **Q20. How did implementation support affect the research methodology and results?**
 Development support resources were used for implementation assistance, debugging, test writing, and documentation review. All methodology decisions — research question, validation design, experiment matrix, deployment criteria, threshold grid, and statistical tests — were made by the researcher and documented in `docs/master_decision_log.md` before implementation. These resources did not select the model, choose hyperparameters, interpret results, or make any decision that could have biased outcomes toward a positive result. The project documentation provides the methodological basis for all final decisions.

@@ -1,6 +1,6 @@
 Phase E Final — Modeling, Walk-Forward Validation, Strategy Selection
 
-Project: DAMO-699 Capstone — SPY Trading Decision System V2
+Project: DAMO-699 Capstone — SPY Trading Decision System V3
 Phase: E — Model Development and Validation
 Depends on: Phases A–D
 Exit gate: python scripts/verify_phase.py --phase E

@@ -1,6 +1,6 @@
 # Phase D Scope — Final
 
-**Project:** DAMO-699 Capstone — SPY Trading Decision System V2
+**Project:** DAMO-699 Capstone — SPY Trading Decision System V3
 **Locked:** D0 (before D1 implementation begins)
 
 ## Decisions

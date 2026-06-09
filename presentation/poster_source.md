@@ -1,4 +1,4 @@
-# SPY Trading Decision System V2
+# SPY Trading Decision System V3
 ## Walk-Forward Validated ML Tactical Allocation
 
 **DAMO-699 Capstone | Graduate Analytics Program | May 2026**
@@ -17,25 +17,25 @@ Can a machine learning signal—trained on freely available market data with str
 
 | Source | Series | Period |
 |--------|--------|--------|
-| yfinance | SPY (total return) | 2020-03-27 – 2026-03-30 |
-| yfinance | ^VIX, USO, TLT | 2020-03-27 – 2026-03-30 |
-| CBOE/ICE | MOVE Index | 2020-03-27 – 2026-03-17 |
-| FRED | DGS10 | 2020-03-27 – 2026-03-30 |
+| yfinance | SPY (total return) | 2002-11-13 – 2020-03-26 |
+| yfinance | ^VIX, TLT, QQQ | 2002-11-13 – 2020-03-26 |
+| yfinance | CL=F (WTI oil), ^MOVE | 2002-11-13 – 2020-03-26 |
+| FRED | DGS10 | 2002-11-13 – 2020-03-26 |
 
-**1,184 training days | 124 holdout days**
+**~3,357 training days | 812 holdout days**
 
 All data: immutable Parquet snapshots with SHA-256 integrity verification.
-Sentiment (GDELT/FinBERT): mechanically rejected at Phase D gate (0% article coverage).
+Sentiment (GDELT/FinBERT): mechanically rejected — inherited from V2 D9 gate (0% article coverage).
 
 ---
 
 ## Method
 
-**Feature engineering:** 14 technical indicators (EMA, MA crossovers, Bollinger width, returns, volume ratio). All features are pure functions with three-layer leakage audit.
+**Feature engineering:** ~27 technical indicators (V2 baseline + MA100 stack, bb_position, crossover flags) + 25 macro (VIX, MOVE, TLT, CL=F, QQQ × 5 transforms) + cross-asset and regime features. ~69 total columns. Three-layer leakage audit.
 
-**Validation:** Expanding walk-forward CV, 13 outer folds, 10-day embargo, monthly refit. Inner CV (5-fold) for joint hyperparameter + threshold tuning.
+**Validation:** Expanding walk-forward CV, 45 outer folds, 10-day embargo, monthly refit. Inner CV (5-fold) for joint hyperparameter + threshold tuning.
 
-**Models:** Logistic Regression (elastic-net, 15 combos), Random Forest (18 combos). Null baselines: persistence and turnover-matched random (5,000 paths).
+**Models:** Logistic Regression (elastic-net, 15 combos), Random Forest (18 combos), LightGBM (24 combos) — 6 cells total. Null baselines: persistence and turnover-matched random (5,000 paths).
 
 **Strategy:** Vol-targeted, long/cash only. Target vol = 15% ann., max leverage 1.5×, 20-day EWMA, open-to-open returns. Cost sweep: 0/5/10/25 bps.
 
@@ -43,43 +43,40 @@ Sentiment (GDELT/FinBERT): mechanically rejected at Phase D gate (0% article cov
 
 ---
 
-## Validation Results (Phase E — Pre-Holdout)
+## Validation Results (Phase E3 — Pre-Holdout)
 
-Walk-forward OOS period: 745 days (2020-03-27 to 2025-09-30)
+Walk-forward OOS period: 2003–2016 (45 folds)
 
-| Model | ΔSharpe @ 10 bps | CI 95% Lower | Random Null %ile |
-|-------|-----------------|--------------|-----------------|
-| **H1: LR + Technical** | **+1.16** | −5.83 | **99.9%** |
-| H2: RF + Technical | <0 | — | — |
-| H4: LR + Tech+Macro | <0 | — | — |
+| Cell | Model | Feature Set | ΔSharpe @ 10 bps | Deployable |
+|------|-------|-------------|-----------------|------------|
+| H1 | LR | technical_v3 | −0.63 | No |
+| H2 | RF | technical_v3 | −0.59 | No |
+| H3 | LGB | technical_v3 | −0.84 | No |
+| H4 | LR | technical+macro+regime | −0.71 | No |
+| H5 | RF | technical+macro+regime | −0.63 | No |
+| H6 | LGB | technical+macro+regime | −1.04 | No |
 
-**Diagnostic challenger selected: H1 (LR + Technical)**
-- Positive ΔSharpe and no leakage failure
-- CI wide due to n = 745 OOS days (requires ~500+ for adequate power)
-- No model meets all 5 deployment criteria → **deployment_status = no_ml_deployment**
+**No diagnostic challenger — all cells negative ΔSharpe**
+- No model meets any deployment criterion → **deployment_status = no_ml_deployment**
+- Phase F3 runs in **benchmark_only_audit** mode
 
 ---
 
 ## Result
 
-**Holdout: 2025-10-01 to 2026-03-30 (124 trading days) — Diagnostic Audit Only**
+**Holdout: 2017-01-01 to 2020-03-25 (812 trading days) — Benchmark-Only Audit**
+
+> No ML model was evaluated on the V3 holdout. Phase F3 ran in `benchmark_only_audit` mode.
 
 | Strategy | Sharpe |
 |----------|--------|
-| Vol-targeted buy-and-hold (0 bps) | −1.22 |
-| ML: H1 — LR + Technical (10 bps) | −0.20 |
-| Persistence null (10 bps) | −2.17 |
+| Vol-targeted buy-and-hold (0 bps) | +0.68 |
+| Persistence null (10 bps) | +1.16 |
 
-**ΔSharpe = +1.02** — positive and consistent with Phase E evidence
+**No ML ΔSharpe to report** — all cells failed walk-forward deployment criteria.
 
-| Statistical Test | Result |
-|-----------------|--------|
-| Bootstrap 95% CI | (−4.02, +7.27) → spans zero |
-| p-value (two-sided) | 0.70 |
-| Random null percentile | 75.5% |
-| Significant improvement | **No** |
-
-**Break-even cost: >25 bps** — signal adds value across the entire tested cost range.
+V3 independently confirms V2's null result across a fundamentally different training window,
+data sources (QQQ, WTI, ^MOVE), and market regime (pre-COVID vs post-COVID).
 
 ---
 
@@ -87,29 +84,30 @@ Walk-forward OOS period: 745 days (2020-03-27 to 2025-09-30)
 
 **No ML deployment recommended.**
 
-The positive ΔSharpe (+1.02 holdout) is economically meaningful—the ML signal reduces drawdown versus passive buy-and-hold in a challenging market period. However, statistical evidence is insufficient: bootstrap CI spans zero and random null percentile is below 95%.
+Both V2 (2020–2026) and V3 (2002–2020) studies failed to produce a deployable ML signal.
+The combined evidence from two independent studies with different training windows provides
+stronger support for the null hypothesis than either study alone.
 
 **Recommended action:**
 - Maintain vol-targeted buy-and-hold as primary strategy
-- Monitor H1 signal in paper-trading mode for 12–18 additional months
-- Re-evaluate once cumulative OOS exceeds ~500 days
+- If further development is desired: (a) V4 with alternative data sources, or (b) shift to lower-frequency (weekly/monthly) signals where regime persistence may provide detectable edge
 
 ---
 
 ## Limitation
 
-1. **Holdout n = 124 days** — severely limits statistical power; CI lower > 0 requires ΔSharpe ~1.8–2.0 with this sample size
-2. **Sentiment rejected** — GDELT/FinBERT excluded due to 0% article coverage; multi-source hypothesis partially untested
-3. **Uniform holdout regime** — 100% bull-trend, 0% crisis days; no regime-conditional evidence
+1. **No ML signal survived walk-forward** — extended history and richer features did not produce a deployable signal; predictability limit may reflect genuine EMH for daily SPY direction
+2. **Sentiment rejected (inherited)** — GDELT/FinBERT excluded from V2; multi-source hypothesis remains partially untested
+3. **Crisis-regime coverage** — holdout includes only 9 crisis-regime days; COVID crash onset is the boundary
 4. **AI tool usage** — implementation accelerated with Claude Code (Anthropic); all methodology decisions made by researcher
 
 ---
 
 ## Holdout Integrity
 
-- Winner (H1) selected before holdout access ✓
-- `data/results/holdout_access.log` had zero entries at selection time ✓
-- Final holdout accessed exactly once, under `@look_once("final_holdout")` ✓
-- `state/holdout_access.lock` prevents second execution ✓
+- No ML winner selected (all cells failed) — holdout integrity preserved ✓
+- `data/results/holdout_access_v3.log` had zero entries before Phase F3 ✓
+- Final holdout accessed exactly once, under `@look_once("final_holdout_v3")` ✓
+- `state/holdout_access_v3.lock` prevents second execution ✓
 
-*This research demonstrates that rigorous walk-forward validation with proper holdout integrity can distinguish between economically meaningful signals and statistically defensible ones.*
+*Two independent studies (V2: 2020–2026, V3: 2002–2020) with rigorous holdout integrity both confirm the null: daily SPY direction is not predictable by these signal families.*

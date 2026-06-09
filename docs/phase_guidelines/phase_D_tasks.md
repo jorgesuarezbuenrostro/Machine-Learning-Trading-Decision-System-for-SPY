@@ -1,6 +1,6 @@
 Phase D Final — Sentiment Layer, Scoring, Lagged Features
 
-Project: DAMO-699 Capstone — SPY Trading Decision System V2
+Project: DAMO-699 Capstone — SPY Trading Decision System V3
 Phase: D — Sentiment Data, Scoring, Aggregation, Leakage Validation
 Depends on: Phases A–C completed and verified
 Exit gate: python scripts/verify_phase.py --phase D

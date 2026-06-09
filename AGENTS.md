@@ -6,7 +6,7 @@ This file provides guidance to Codex (Codex.ai/code) when working with code in t
 
 ## 1. Project Identity
 
-This is **DAMO-699 Capstone — SPY Trading Decision System V2**, a graduate-level analytics capstone building on the DAMO-630 V1 baseline. The project implements a fully reproducible, walk-forward-validated, multi-source ML trading decision system for SPY using strictly free data sources. Implementation is done by Codex phase-by-phase, with each phase gated by `scripts/verify_phase.py` and reviewed by the human before proceeding. The project is academic in nature and must meet publication-quality standards of methodological rigor, reproducibility, and interpretability.
+This is **DAMO-699 Capstone — SPY Trading Decision System V3**, a graduate-level analytics capstone building on the DAMO-699 V2 baseline. The project implements a fully reproducible, walk-forward-validated, multi-source ML trading decision system for SPY using strictly free data sources. Implementation is done by Codex phase-by-phase, with each phase gated by `scripts/verify_phase.py` and reviewed by the human before proceeding. The project is academic in nature and must meet publication-quality standards of methodological rigor, reproducibility, and interpretability.
 
 **Research question (exact wording, locked):**
 > Does a multi-source ML signal, deployed as a vol-targeted long/cash SPY strategy under realistic transaction costs and walk-forward validation, produce higher out-of-sample Sharpe than vol-targeted buy-and-hold SPY, with the improvement being (a) statistically distinguishable from a turnover-matched random signal and (b) robust across volatility regimes?

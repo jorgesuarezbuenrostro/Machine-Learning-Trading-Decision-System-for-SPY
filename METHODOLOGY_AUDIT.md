@@ -1,6 +1,6 @@
 # Methodology Audit
 
-This document certifies the integrity of the SPY Trading Decision System V2 research pipeline.
+This document certifies the integrity of the SPY Trading Decision System V3 research pipeline.
 
 ## Final Model Freeze
 

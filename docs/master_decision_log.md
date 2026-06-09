@@ -2,7 +2,7 @@ Master decision log
 Save this. Reference it when Claude Code starts asking you questions during implementation. If the agent suggests something that contradicts anything here, push back — or bring it to me first.
 Project framing
 
-Capstone: V2 of the SPY trading-decision system, building on DAMO-630 V1.
+Capstone: V3 of the SPY trading-decision system, building on DAMO-699 V2.
 Research question (operational): does a multi-source ML signal, deployed as a vol-targeted long/cash SPY strategy under realistic transaction costs and walk-forward validation, produce higher out-of-sample Sharpe than vol-targeted buy-and-hold SPY, with the improvement being (a) statistically distinguishable from a turnover-matched random signal and (b) robust across volatility regimes?
 Null result accepted as a valid headline outcome.
 Implementation by Claude Code, with phase-boundary review by you.

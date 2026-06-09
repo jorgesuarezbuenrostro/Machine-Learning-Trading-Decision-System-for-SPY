@@ -1,6 +1,6 @@
 Phase F Final — Final Holdout, Report, Poster, Defense
 
-Project: DAMO-699 Capstone — SPY Trading Decision System V2
+Project: DAMO-699 Capstone — SPY Trading Decision System V3
 Phase: F — Final Holdout and Submission Package
 Depends on: Phase E completed and frozen
 Exit gate: python scripts/verify_phase.py --phase F

@@ -1,6 +1,6 @@
 # Phase C — AI-Assisted Task Instructions (v1.1, Consolidated)
 
-**Project:** DAMO-699 Capstone — SPY Trading Decision System V2
+**Project:** DAMO-699 Capstone — SPY Trading Decision System V3
 **Phase:** C (Features, Targets, Leakage Harness) — Weeks 5–6 (slip to week 7 acceptable; leakage takes precedence over schedule)
 **Scope:** Targets module, leakage harness (compute-time + audit-time + target-correlation), regime features (with data-driven crisis algorithm seeded by pre-window peak), all non-sentiment feature families, sentiment lag-contract reservations, feature panel build pipeline
 **Exit gate:** `python scripts/verify_phase.py --phase C` returns 0 and produces `reports/phase_c_report.md`

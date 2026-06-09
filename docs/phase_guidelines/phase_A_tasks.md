@@ -1,6 +1,6 @@
 # Phase A — Claude Code Task Instructions (v2)
 
-**Project:** DAMO-699 Capstone — SPY Trading Decision System V2
+**Project:** DAMO-699 Capstone — SPY Trading Decision System V3
 **Phase:** A (Foundation) — Weeks 1–2
 **Scope:** Scaffold, config, logging, integrity, splits, raw ingestion (yfinance + manual + FRED), data cleaning
 **Exit gate:** `python scripts/verify_phase.py --phase A` returns 0 and produces `reports/phase_a_report.md`
