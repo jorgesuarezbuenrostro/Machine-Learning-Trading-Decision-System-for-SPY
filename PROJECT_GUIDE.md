@@ -1,12 +1,12 @@
-# CLAUDE.md
+# Project Guide
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+This file provides project guidance, repository conventions, implementation notes, and development standards for contributors working on this Capstone repository.
 
 ---
 
 ## 1. Project Identity
 
-This is **DAMO-699 Capstone — SPY Trading Decision System V3**, a graduate-level analytics capstone building on the DAMO-699 V2 baseline. The project implements a fully reproducible, walk-forward-validated, multi-source ML trading decision system for SPY using strictly free data sources. Implementation is done by Claude Code phase-by-phase, with each phase gated by `scripts/verify_phase.py` and reviewed by the human before proceeding. The project is academic in nature and must meet publication-quality standards of methodological rigor, reproducibility, and interpretability.
+This is **DAMO-699 Capstone — SPY Trading Decision System V3**, a graduate-level analytics capstone building on the DAMO-699 V2 baseline. The project implements a fully reproducible, walk-forward-validated, multi-source ML trading decision system for SPY using strictly free data sources. Implementation follows a structured phase-based workflow, with each phase validated through verification procedures and reviewed by the project team before proceeding. The project is academic in nature and must meet publication-quality standards of methodological rigor, reproducibility, and interpretability.
 
 **Research question (exact wording, locked):**
 > Does a multi-source ML signal, deployed as a vol-targeted long/cash SPY strategy under realistic transaction costs and walk-forward validation, produce higher out-of-sample Sharpe than vol-targeted buy-and-hold SPY, with the improvement being (a) statistically distinguishable from a turnover-matched random signal and (b) robust across volatility regimes?
@@ -78,7 +78,7 @@ When guidance conflicts, this is the resolution order (highest to lowest):
 1. **`docs/master_decision_log_v3.md`** (V3-specific decisions, overrides V2 where noted) + **`docs/master_decision_log.md`** (V2 baseline decisions, inherited unless overridden) — both are authoritative
 2. **`docs/phase_guidelines/phase_X_tasks.md`** — active phase spec; defines tasks, acceptance criteria, verification commands
 3. **`docs/project_conventions.md`** — coding rules, naming conventions, file layout
-4. **`CLAUDE.md`** (this file) — session memory; summarizes the above for quick reference
+4. **`PROJECT_GUIDE.md`** (this file) — session memory; summarizes the above for quick reference
 5. Code and tests — must conform to all of the above
 
 If this file contradicts `docs/master_decision_log.md`, the master decision log wins. Update this file to match.
@@ -89,7 +89,7 @@ If this file contradicts `docs/master_decision_log.md`, the master decision log 
 
 ```
 repo/
-├── CLAUDE.md                         # this file
+├── PROJECT_GUIDE.md                  # this file
 ├── pyproject.toml
 ├── Makefile
 ├── .env.example                      # committed; .env is gitignored
