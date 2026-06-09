@@ -6,6 +6,8 @@ A fully reproducible, walk-forward-validated, multi-source ML trading decision s
 using strictly free data sources. This repository implements the full research pipeline from
 data ingestion through final holdout evaluation.
 
+This repository represents the final validation phase of the Capstone project, focusing on long-term robustness assessment and deployment readiness.
+
 ## Capstone Evolution Roadmap
 
 | Phase | Objective |
