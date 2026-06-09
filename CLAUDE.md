@@ -34,25 +34,25 @@ This is **DAMO-699 Capstone — SPY Trading Decision System V3**, a graduate-lev
 - **Forbidden:** neural networks of any kind, ensemble stacking, RL, Bayesian/adaptive hyperparameter search, exhaustive GridSearch beyond the defined combinations, conformal prediction, portfolio optimization, dynamic threshold adaptation
 
 ### Data
-- Sources: yfinance (SPY, VIX, USO, TLT, MOVE), FRED API, GDELT, Reddit (appendix-only)
+- Sources: yfinance (SPY, VIX, QQQ, TLT, CL=F, ^MOVE), FRED API (DGS10). GDELT rejected at D9 gate (0% coverage, inherited from V2). Reddit: appendix-only.
 - Storage: local Parquet only; `data/raw/` is immutable after write
 - **Forbidden:** Spark, Databricks, any database, paid data sources, alternative data beyond GDELT/Reddit, LLM-based sentiment scoring
 
 ### Window
-- Full window: 2020-03-27 to 2026-03-31
-- Trainable window: 2020-03-27 to 2025-09-30
-- **Final holdout: 2025-10-01 onward — NEVER touched before Phase F**
+- Full window: 2002-11-13 to 2020-03-26 (^MOVE yfinance inception dictates start)
+- Trainable window: 2002-11-13 to 2016-12-31 (~3,357 trading days, ~14 years)
+- **Final holdout: 2017-01-01 to 2020-03-26 (~820 days) — accessed once in Phase F3 (`benchmark_only_audit` mode)**
 
 ### Validation
 - Walk-forward, expanding window, monthly refit, ~3-month test folds, 10-trading-day embargo
-- Expected ~12–18 outer folds over the trainable period
+- ~45 outer folds over the 14-year trainable period
 - Hyperparameter tuning via inner CV (5 folds) inside training folds only
 - Threshold tuning via inner CV with cost-aware objective (10 bps)
 
 ### Experimental Matrix
-- 11 headline cells: (technical / technical+macro+regime / +GDELT-FinBERT) × 3 models + 2 nulls
-- 4 ablations: FinBERT vs LM, COVID-include vs COVID-exclude, fixed-0.5 vs cost-aware threshold, raw vs isotonic-recalibrated
-- 15 total cells; `config/experiment_matrix.yaml` is generated automatically at E0 and never manually edited
+- 8 cells: (technical_v3 / technical_macro_regime_v3) × 3 models (LR, RF, LGB) + 2 nulls (persistence, turnover-matched random)
+- Sentiment cells dropped (GDELT D9 gate rejected; 0% article coverage)
+- `config/experiment_matrix.yaml` is auto-generated at E0; never manually edited
 
 ---
 
@@ -63,7 +63,7 @@ This is **DAMO-699 Capstone — SPY Trading Decision System V3**, a graduate-lev
 - **No `shift(-n)` anywhere except `src/spy_v2/targets.py`.** The leakage harness enforces this via grep on every commit.
 - **`data/raw/` is immutable after write.** Downstream code reads snapshots via manifest; never edits or deletes raw files.
 - **One task at a time.** Run `python scripts/verify_phase.py --task X<n>` after each task; do not advance to the next task until it passes. Do not advance to the next phase until `--phase X` exits 0 and the human has reviewed the gate report.
-- **Never touch `load_final_holdout_panel()` before Phase F.** The look-once decorator enforces this; `data/results/holdout_access.log` must remain empty for `final_holdout_panel` through Phase E.
+- **Never touch `load_final_holdout_panel()` before Phase F3.** The look-once decorator enforces this; `data/results/holdout_access_v3.log` must remain empty for `final_holdout_panel` through Phase E3.
 - **Ask before assuming on any ambiguity.** If the phase spec is silent on a decision and the master decision log does not cover it, stop and ask the human before implementing.
 - **No proposals for work outside the current phase.** If you find yourself about to "just sketch" a feature or model from a later phase, stop.
 - **Feature determinism:** every feature function must be pure (no I/O, no global state); re-running with the same config must produce a bit-identical Parquet.
@@ -75,7 +75,7 @@ This is **DAMO-699 Capstone — SPY Trading Decision System V3**, a graduate-lev
 
 When guidance conflicts, this is the resolution order (highest to lowest):
 
-1. **`docs/master_decision_log.md`** — locked architectural and methodological decisions; cannot be overridden by any other file
+1. **`docs/master_decision_log_v3.md`** (V3-specific decisions, overrides V2 where noted) + **`docs/master_decision_log.md`** (V2 baseline decisions, inherited unless overridden) — both are authoritative
 2. **`docs/phase_guidelines/phase_X_tasks.md`** — active phase spec; defines tasks, acceptance criteria, verification commands
 3. **`docs/project_conventions.md`** — coding rules, naming conventions, file layout
 4. **`CLAUDE.md`** (this file) — session memory; summarizes the above for quick reference
@@ -164,12 +164,12 @@ repo/
 
 | Phase | Status | Gate command |
 |-------|--------|-------------|
-| A — Foundation (scaffold, config, logging, integrity, splits, ingestion, cleaning) | **Complete** (signed off 2026-05-19) | `python scripts/verify_phase.py --phase A` |
-| B — Evaluation infrastructure (strategy, metrics, nulls, bootstrap, reporting) | **Complete** (signed off 2026-05-19) | `python scripts/verify_phase.py --phase B` |
-| C — Features (leakage harness, technical, macro, regimes, interactions, sentiment contracts) | **Complete** (signed off 2026-05-19) | `python scripts/verify_phase.py --phase C` |
-| D — Sentiment (GDELT, FinBERT, LM, aggregation, approval gate) | **Complete** (signed off 2026-05-19/20) — Sentiment REJECTED (0 GDELT articles; see decision log) | `python scripts/verify_phase.py --phase D` |
-| E — Modeling (walk-forward, tuning, experiment matrix, calibration, winner selection) | **Complete** (gate: 74 pass, 7 warn; signed off 2026-05-20) — 8-cell reduced matrix (sentiment rejected); `deployment_status=no_ml_deployment` pending pipeline run | `python scripts/verify_phase.py --phase E` |
-| F — Final holdout, report, poster, defense package | **Complete** (gate: 76 pass, 2 warn; signed off 2026-05-20) — null result: ΔSharpe=+1.02, CI(−4.02,+7.27), no ML deployment | `python scripts/verify_phase.py --phase F` |
+| A3 — Foundation (V3 config, ingestion: QQQ, CL=F, ^MOVE via yfinance, cleaning) | **Complete** (signed off 2026-05-21) | `python scripts/verify_phase.py --phase A3` |
+| B3 — Evaluation (strategy, metrics, nulls, bootstrap — inherited from V2) | **Complete** (signed off 2026-05-22) | `python scripts/verify_phase.py --phase B3` |
+| C3 — Features (technical V3: +MA100 stack, crossover flags; macro: QQQ, WTI, MOVE; regimes) | **Complete** (signed off 2026-05-22) | `python scripts/verify_phase.py --phase C3` |
+| D3 — Sentiment: DROPPED (inherited V2 D9 rejection — 0% GDELT coverage) | **Complete** (signed off 2026-05-22) | `python scripts/verify_phase.py --phase D3` |
+| E3 — Modeling (45 walk-forward folds, 6 cells: all negative ΔSharpe, `no_ml_deployment`) | **Complete** (signed off 2026-05-22) | `python scripts/verify_phase.py --phase E3` |
+| F3 — Final holdout: `benchmark_only_audit` — vol-BH Sharpe 0.68, persistence 1.16, no ML deployment | **Complete** (signed off 2026-05-23) | `python scripts/verify_phase.py --phase F3` |
 
 Update this table as phases complete. A phase is complete only after `--phase X` exits 0 **and** the human has reviewed the gate report (`reports/phase_X_report.md`) and signed off in writing.
 
@@ -178,7 +178,7 @@ Update this table as phases complete. A phase is complete only after `--phase X`
 ## 7. All Locked Decisions (from Master Decision Log + Phase Specs)
 
 ### Data and ingestion
-- **D1 (MOVE data source):** Three-tier waterfall. Tier 1: V1 CSV → `data/raw/manual/move_index.parquet`. Tier 2: manual CBOE/ICE bulk download. Tier 3: TLT realized-vol substitute (Phase C decision). `^MOVE` yfinance ticker is **forbidden** — enforced by static check.
+- **D1 (MOVE data source, V3):** ^MOVE allowed via yfinance (`allow_yfinance_move: true` in `config/v3/data.yaml`). Phase A3 quality gate checks gap count and spot-verifies values; fallback to TLT realized-vol if gate fails. V2's three-tier waterfall and ^MOVE prohibition do **not** apply to V3 (overridden by V3-D1 in `docs/master_decision_log_v3.md`).
 - **D2 (yfinance reproducibility):** Snapshot-once. `data/raw/yfinance/<symbol>/<fetch_iso_date>.parquet` + manifest with sha256. Downstream reads snapshots only via manifest. `--refresh` re-fetches and logs `yfinance_retroactive_change` audit event when historical values differ.
 - **D3 (SPY return basis):** Total return via `auto_adjust=True`. Same series used for strategy underlying, returns, and both BH benchmarks.
 - **D4 (look-once mechanism):** Git-tracked `data/results/holdout_access.log` (JSONL, append-only). Second access raises `HoldoutAlreadyTouchedError` unless `SPY_V2_OVERRIDE_HOLDOUT_LOCK=1` env var is set. Override writes a second log record.
@@ -204,7 +204,7 @@ Update this table as phases complete. A phase is complete only after `--phase X`
 - **C-D3 (target convention):** `target[t] = 1 if (spy_open[t+2] / spy_open[t+1] - 1) > 0 else 0`. Open-to-open, 1-day forward, binary. Strict inequality; zero-return days labeled SELL (0).
 - **C-D4 (target class structure):** Binary BUY (1) / SELL (0). No HOLD class.
 - **C-D5 (sentiment reservation):** Phase C reserves 17 lag contracts for Phase D sentiment features; all have `min_lag=1`, `source_timestamp_rule="news_published_at < market_close_t"`.
-- **C-D6 (crisis regime algorithm):** Data-driven, live-mode-only peak-to-trough-to-recovery on SPY adjusted close. Crisis flag = 1 iff drawdown from expanding-window peak ≥ 20% AND price has not recovered to that peak. Pre-window peak seeded from `config/regimes.yaml` (value: 339.08, date: 2020-02-19) to detect the COVID episode at window start.
+- **C-D6 (crisis regime algorithm):** Data-driven, live-mode-only peak-to-trough-to-recovery on SPY adjusted close. Crisis flag = 1 iff drawdown from expanding-window peak ≥ 20% AND price has not recovered to that peak. Pre-window peak seeded from `config/v3/regimes.yaml` (value: 96.72 SPY adj. close, date: 2000-03-24) to detect the dot-com-era crash at window start (V3 window begins 2002-11-13, already deep in the post-crash bear market).
 - **C-D10 (function purity):** Every feature function is pure — no I/O, no global state. Input → output, deterministic.
 - **C-D11 (negative-shift prohibition):** Pre-commit hook greps entire `src/spy_v2/features/` for `shift(-` patterns. Any match outside `targets.py` fails the build.
 - **C-D12 (quantile-based regimes use expanding window):** Thresholds at date t computed from `[window_start, t]`. Full-sample quantiles are forbidden.
@@ -228,9 +228,9 @@ Update this table as phases complete. A phase is complete only after `--phase X`
 - **Calibration:** cross-fitted isotonic recalibration using PAV (`sklearn.isotonic.IsotonicRegression`, `out_of_bounds='clip'`, `y_min=0.0`, `y_max=1.0`). No calibrator sees outer-test labels.
 
 ### Final holdout
-- **Touched exactly once, in Phase F (task F2).**
-- **`@look_once("final_holdout")`** wraps `load_final_holdout_panel()`. Second call raises `HoldoutAlreadyTouchedError`.
-- `state/holdout_access.lock` is written at F2; script refuses to run without Phase E freeze and refuses to run a second time.
+- **Touched exactly once, in Phase F3 (task F3-2), in `benchmark_only_audit` mode — no ML model evaluated.**
+- **`@look_once("final_holdout_v3")`** wraps `load_final_holdout_panel()`. Second call raises `HoldoutAlreadyTouchedError`.
+- `state/holdout_access_v3.lock` is written at F3-2; script refuses to run without Phase E3 freeze and refuses to run a second time.
 - **No holdout EDA of any kind before F2:** no feature summary stats, no missingness stats, no target distribution, no feature-target correlations on holdout rows.
 - **Winner selected before holdout** — this is a non-negotiable acceptance criterion for E10.
 
@@ -246,7 +246,7 @@ Update this table as phases complete. A phase is complete only after `--phase X`
 
 ```bash
 # Install
-make install          # installs core deps; use [modeling] extras from Phase B onward
+make install          # installs core deps; use [modeling] extras from Phase B3 onward
 
 # Lint and test
 make lint             # ruff check + format
@@ -254,21 +254,26 @@ make test             # pytest
 pytest tests/test_X.py -v   # single test file
 
 # Phase verification
-python scripts/verify_phase.py --task A1    # single task
-python scripts/verify_phase.py --phase A    # full phase gate
+python scripts/verify_phase.py --task A3-1    # single task
+python scripts/verify_phase.py --phase A3     # full phase gate
 
-# Data pipeline (run in order after Phase A)
-python scripts/ingest_raw.py                # fetch and snapshot raw data
-python scripts/build_clean.py              # produce clean panel
-python scripts/build_splits.py             # generate walk-forward folds
-python scripts/build_features.py           # Phase C feature panel
-python scripts/build_features.py --include-sentiment finbert   # Phase D
-python scripts/run_null_benchmarks.py      # Phase B end-to-end
+# V3 data pipeline (run in order)
+python scripts/ingest_raw.py --config v3               # fetch and snapshot V3 raw data
+python scripts/build_clean.py --config v3              # produce V3 clean panel
+python scripts/build_splits.py --config v3             # generate V3 walk-forward folds
+python scripts/build_features.py --config v3           # Phase C3 feature panel
+python scripts/run_null_benchmarks.py --config v3      # Phase B3 end-to-end
+
+# V3 modeling and final holdout
+python scripts/run_walk_forward_predictions.py --config v3
+python scripts/run_phase_e_backtests.py --config v3
+python scripts/run_winner_selection.py --config v3
+python scripts/run_phase_f3_freeze.py
+python scripts/run_final_holdout_v3.py        # LOOK-ONCE: cannot re-run
 
 # One-time scripts (idempotent)
-python scripts/_migrate_move_from_v1.py    # migrate MOVE from V1 CSV
-python scripts/lookup_pre_window_peak.py   # populate config/regimes.yaml pre-window peak
-python scripts/_generate_test_fixture.py   # write tests/fixtures/real_panel_slice.parquet
+python scripts/lookup_pre_window_peak_v3.py   # populate config/v3/regimes.yaml pre-window peak
+python scripts/_generate_test_fixture.py      # write tests/fixtures/real_panel_slice.parquet
 ```
 
 ---
@@ -279,6 +284,6 @@ python scripts/_generate_test_fixture.py   # write tests/fixtures/real_panel_sli
 - `src/spy_v2/targets.py` is the **only** file where `shift(-n)` is permitted. Enforced by pre-commit hook and `audit_negative_shifts()`.
 - `data/results/` is **git-tracked**. All other `data/` subdirectories are gitignored.
 - `config/experiment_matrix.yaml` is **auto-generated** at E0; never manually edited.
-- `config/interpretation.yaml` is **hash-locked** from E0 through Phase F; changing it after E0 is a methodology violation.
-- The Phase B `_placeholder_regimes()` function is **deleted** at end of Phase C.
+- `config/v3/interpretation.yaml` is **hash-locked** from E0 through Phase F3; changing it after E0 is a methodology violation.
+- The Phase B3 `_placeholder_regimes()` function is **deleted** at end of Phase C3.
 - Every phase's modules that belong to a later phase raise `NotImplementedError("Module <name> is implemented in Phase <X>")` until that phase implements them.

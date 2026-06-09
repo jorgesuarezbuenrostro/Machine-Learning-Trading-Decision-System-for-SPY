@@ -45,20 +45,21 @@ The final recommendation was not to deploy the model in its current form and to 
 > than vol-targeted buy-and-hold SPY, with the improvement being (a) statistically distinguishable
 > from a turnover-matched random signal and (b) robust across volatility regimes?
 
-**Headline result: Null.** No ML deployment recommended. The diagnostic challenger (H1: logistic
-regression + technical features) achieves ΔSharpe = +1.02 on the final holdout, but does not
-clear the strict statistical bar (bootstrap CI lower > 0 AND random null percentile > 95%).
+**Headline result: Null confirmed.** No ML deployment recommended. All 6 ML cells (LR, RF, LGB
+× technical and technical+macro+regime) produced negative ΔSharpe in walk-forward validation;
+no diagnostic challenger qualified. Phase F3 ran in `benchmark_only_audit` mode. V3 independently
+confirms V2's null result across a fundamentally different training window (2002–2016 vs 2020–2026).
 
 ## Phases
 
 | Phase | Description | Status |
 |-------|-------------|--------|
-| A | Foundation: scaffold, config, ingestion, cleaning | Complete |
-| B | Evaluation: strategy, metrics, nulls, bootstrap | Complete |
-| C | Features: leakage harness, technical, macro, regimes | Complete |
-| D | Sentiment: GDELT, FinBERT (REJECTED — 0% coverage) | Complete |
-| E | Modeling: walk-forward, tuning, experiment matrix | Complete |
-| F | Final holdout, report, poster, defense package | Complete |
+| A3 | Foundation: V3 config, ingestion (QQQ, CL=F, ^MOVE via yfinance), cleaning | Complete |
+| B3 | Evaluation: strategy, metrics, nulls, bootstrap (inherited from V2) | Complete |
+| C3 | Features: technical V3 (+MA100 stack, crossover flags), macro (QQQ, WTI, MOVE), regimes | Complete |
+| D3 | Sentiment: DROPPED (inherited V2 D9 rejection — 0% GDELT coverage) | Complete |
+| E3 | Modeling: 45 walk-forward folds, 6 cells evaluated — all negative ΔSharpe, no_ml_deployment | Complete |
+| F3 | Final holdout: benchmark_only_audit — vol-BH Sharpe 0.68, no ML deployment | Complete |
 
 ## Quick Start
 
@@ -66,27 +67,27 @@ clear the strict statistical bar (bootstrap CI lower > 0 AND random null percent
 # Install dependencies
 make install
 
-# Run full pipeline (Phase A-E artifacts must exist)
-python scripts/build_features.py
-python scripts/run_walk_forward_predictions.py
-python scripts/run_phase_e_backtests.py
-python scripts/run_experiment_matrix.py
-python scripts/run_calibration_ablation.py
-python scripts/run_feature_importance.py
-python scripts/run_winner_selection.py
+# Run V3 pipeline (ingest must run first)
+python scripts/ingest_raw.py --config v3
+python scripts/build_clean.py --config v3
+python scripts/build_splits.py --config v3
+python scripts/build_features.py --config v3
+python scripts/run_walk_forward_predictions.py --config v3
+python scripts/run_phase_e_backtests.py --config v3
+python scripts/run_winner_selection.py --config v3
 
-# Phase F (final holdout -- runs exactly once)
-python scripts/run_phase_f_pre_audit.py
-python scripts/run_phase_f_freeze.py
-python scripts/run_final_holdout.py        # LOOK-ONCE: cannot re-run
-python scripts/run_final_comparison.py
-python scripts/run_final_sensitivity.py
-python scripts/run_final_regime_analysis.py
-python scripts/render_final_report.py
+# Phase F3 (final holdout — runs exactly once)
+python scripts/run_phase_f3_pre_audit.py
+python scripts/run_phase_f3_freeze.py
+python scripts/run_final_holdout_v3.py        # LOOK-ONCE: cannot re-run
+python scripts/run_final_comparison_v3.py
+python scripts/run_final_sensitivity_v3.py
+python scripts/run_final_regime_analysis_v3.py
+python scripts/render_final_report_v3.py
 
 # Verify any phase or task
-python scripts/verify_phase.py --phase F
-python scripts/verify_phase.py --task F2
+python scripts/verify_phase.py --phase F3
+python scripts/verify_phase.py --task F3-2
 ```
 
 ## Key Results
