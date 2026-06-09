@@ -91,14 +91,13 @@ python scripts/verify_phase.py --task F2
 
 ## Key Results
 
-| Metric | Validation (745 days) | Holdout (124 days) |
-|--------|----------------------|-------------------|
-| ML Sharpe @ 10 bps | -- | -0.20 |
-| BH Sharpe @ 0 bps | -- | -1.22 |
-| Delta Sharpe | +1.16 | +1.02 |
-| Bootstrap CI 95% | (-5.83, +8.05) | (-4.02, +7.27) |
-| Random null pct | 99.9% | 75.5% |
-| Significant | No | No |
+| Metric | Phase E3 Walk-Forward (45 folds, 2003–2016) | Holdout (812 days, 2017–2020, benchmark-only) |
+|--------|---------------------------------------------|-----------------------------------------------|
+| ML deployment status | no_ml_deployment | Not evaluated |
+| Best cell ΔSharpe @ 10 bps | −0.59 (H2: RF + technical) | — |
+| Vol-targeted BH Sharpe @ 0 bps | — | 0.68 |
+| Persistence null Sharpe @ 10 bps | — | 1.16 |
+| Any cell meets deployment criteria | No | No |
 
 ## Capstone Lessons Learned
 
