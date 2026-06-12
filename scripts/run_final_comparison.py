@@ -160,11 +160,11 @@ def main() -> None:
     # Write comparison JSON
     cmp_path = fh_dir / "final_comparison.json"
     cmp_path.write_text(json.dumps(comparison, indent=2, default=str), encoding="utf-8")
-    logger.info("Wrote final_comparison.json")
+    logger.info("Final comparison results saved to final_comparison.json")
 
     # Write summary report
     _write_report(comparison, ml_predictions_exist)
-    logger.info("Wrote reports/final_comparison_summary.md")
+    logger.info("Final comparison summary report generated successfully")
 
 
 def _fmt(v) -> str:
