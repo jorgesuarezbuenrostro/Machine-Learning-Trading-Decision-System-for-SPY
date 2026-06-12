@@ -1,5 +1,16 @@
 #!/usr/bin/env python
-"""F2: Run the final holdout evaluation exactly once.
+"""
+Phase F: Run the final holdout evaluation exactly once.
+
+This script performs the final out-of-sample validation
+using the locked holdout dataset.
+
+The objective is to evaluate whether model performance
+observed during development remains robust on unseen data.
+
+Outputs:
+    reports/final_holdout_report.md
+    data/results/phase_f/
 
 Reads:
     state/final_model_freeze.json   (must exist)
