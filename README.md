@@ -1,4 +1,4 @@
-# SPY Trading Decision System V3
+Machine Learning Trading Decision System for SPY Using Technical, Macroeconomic, and Sentiment Signals
 
 **DAMO-699 Capstone — Graduate Analytics Program**
 
