@@ -1,0 +1,49 @@
+Feature,Group,Role
+Close,SPY market observations,Exploratory input candidate
+High,SPY market observations,Exploratory input candidate
+Low,SPY market observations,Exploratory input candidate
+Open,SPY market observations,Exploratory input candidate
+Volume,SPY market observations,Exploratory input candidate
+EMA9,Trend and volatility indicators,Exploratory input candidate
+SMA20,Trend and volatility indicators,Exploratory input candidate
+SMA40,Trend and volatility indicators,Exploratory input candidate
+SMA100,Trend and volatility indicators,Exploratory input candidate
+SMA200,Trend and volatility indicators,Exploratory input candidate
+BB_upper,Trend and volatility indicators,Exploratory input candidate
+BB_lower,Trend and volatility indicators,Exploratory input candidate
+BB_middle,Trend and volatility indicators,Exploratory input candidate
+BB_width,Trend and volatility indicators,Exploratory input candidate
+BB_position,Trend and volatility indicators,Exploratory input candidate
+VIX,Cross-asset observations,Exploratory input candidate
+QQQ,Cross-asset observations,Exploratory input candidate
+TLT,Cross-asset observations,Exploratory input candidate
+OIL,Cross-asset observations,Exploratory input candidate
+MOVE,Cross-asset observations,Exploratory input candidate
+return_1d,Trailing SPY returns,Exploratory input candidate
+return_5d,Trailing SPY returns,Exploratory input candidate
+return_10d,Trailing SPY returns,Exploratory input candidate
+ema9_sma20_gap,Moving-average gaps,Exploratory input candidate
+sma20_sma40_gap,Moving-average gaps,Exploratory input candidate
+sma40_sma100_gap,Moving-average gaps,Exploratory input candidate
+sma100_sma200_gap,Moving-average gaps,Exploratory input candidate
+vix_return_1d,Trailing cross-asset returns,Exploratory input candidate
+move_return_1d,Trailing cross-asset returns,Exploratory input candidate
+oil_return_1d,Trailing cross-asset returns,Exploratory input candidate
+qqq_return_1d,Trailing cross-asset returns,Exploratory input candidate
+tlt_return_1d,Trailing cross-asset returns,Exploratory input candidate
+ema9_above_sma20,Moving-average states,Exploratory input candidate
+sma20_above_sma40,Moving-average states,Exploratory input candidate
+sma40_above_sma100,Moving-average states,Exploratory input candidate
+sma100_above_sma200,Moving-average states,Exploratory input candidate
+ema9_cross_up_sma20,Crossover events,Exploratory input candidate
+ema9_cross_down_sma20,Crossover events,Exploratory input candidate
+ema9_sma20_x_vix,Interaction features,Exploratory input candidate
+bb_width_x_vix,Interaction features,Exploratory input candidate
+bb_width_x_move,Interaction features,Exploratory input candidate
+return_5d_x_vix,Interaction features,Exploratory input candidate
+return_5d_x_move,Interaction features,Exploratory input candidate
+oil_x_vix,Interaction features,Exploratory input candidate
+qqq_x_vix,Interaction features,Exploratory input candidate
+tlt_x_move,Interaction features,Exploratory input candidate
+future_return_5d,Forward outcome,Target only; excluded
+target_buy,Forward outcome,Target only; excluded

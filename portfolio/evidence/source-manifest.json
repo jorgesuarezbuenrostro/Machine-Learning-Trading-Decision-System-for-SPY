@@ -1,0 +1,65 @@
+[
+  {
+    "original_name": "SPY_2000_2026.csv",
+    "portfolio_path": "portfolio/data/SPY_2000_2026.csv",
+    "bytes": 624732,
+    "sha256": "fcc0ba4698547c9ca4b1f9da2eaa48638277eeb0d769794e39959a6842a0e737",
+    "transformation": "Unmodified supplied artifact"
+  },
+  {
+    "original_name": "SPY_with_Technical_Features.csv",
+    "portfolio_path": "portfolio/data/SPY_with_Technical_Features.csv",
+    "bytes": 1846809,
+    "sha256": "1bc5940592c8a62f7af63ae4a8471b6cdc81b2d7f49e618fe8736d3d6af746ba",
+    "transformation": "Unmodified supplied artifact"
+  },
+  {
+    "original_name": "SPY_Master_Feature_Engineered.csv",
+    "portfolio_path": "portfolio/data/SPY_Master_Feature_Engineered.csv",
+    "bytes": 5330366,
+    "sha256": "610fe037324dbc78bc95baa86a34139088dc55f2e4c08850ac3f1e28538faa5d",
+    "transformation": "Unmodified supplied artifact"
+  },
+  {
+    "original_name": "Final Report - Group 1 - Capstone Project.pdf",
+    "portfolio_path": "portfolio/materials/final-report.pdf",
+    "bytes": 1275057,
+    "sha256": "61d178d88d9bd48f185992cecdcaccae37c55b261e64f6a929432c824360a228",
+    "transformation": "Unmodified supplied artifact"
+  },
+  {
+    "original_name": "G1_Poster Trading Decision System for SPY ETF (48 x 36 in).pdf",
+    "portfolio_path": "portfolio/materials/research-poster.pdf",
+    "bytes": 2150457,
+    "sha256": "b25228779247fd4fca6f647dbbfbb1c298481c9cc4482bd6fbdfe46577ce386e",
+    "transformation": "Unmodified supplied artifact"
+  },
+  {
+    "original_name": "image(20261206-192343).png",
+    "portfolio_path": "portfolio/assets/shortlist-invitation.png",
+    "bytes": 120830,
+    "sha256": "e8014aea93dc5557b63450d8f9e40151fa92d3c7dc1014533c2934ea744cc493",
+    "transformation": "Unmodified supplied artifact"
+  },
+  {
+    "original_name": "Capstone_Data_Collection.ipynb",
+    "portfolio_path": null,
+    "bytes": 136668,
+    "sha256": "92edb305a04093314f9124fac0559e7b4ddd4ded3ba9dfe37ced6d2337c4f12e",
+    "transformation": "Source reviewed; portfolio audit notebook is a separate, offline adaptation"
+  },
+  {
+    "original_name": "SPY Trading Des System Capstone_Final3.pptx",
+    "portfolio_path": "portfolio/materials/presentation.pdf",
+    "bytes": 3764684,
+    "sha256": "a848114280631b73499f4d84fbb803fce4fdab59f32f810974bf87b100f6e697",
+    "transformation": "Original 22-slide presentation exported to PDF with LibreOffice; source content preserved"
+  },
+  {
+    "original_name": "SPY Trading Des System Capstone_Final3.pptx",
+    "portfolio_path": "portfolio/materials/presentation.pptx",
+    "bytes": 3764684,
+    "sha256": "a848114280631b73499f4d84fbb803fce4fdab59f32f810974bf87b100f6e697",
+    "transformation": "Unmodified supplied artifact"
+  }
+]

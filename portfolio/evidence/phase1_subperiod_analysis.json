@@ -1,0 +1,57 @@
+[
+  {
+    "period": "Bear 2022",
+    "n_days": 226,
+    "strategy_sharpe": 0.6641498378200171,
+    "strategy_cumret": 0.12910527535350713,
+    "strategy_mdd": -0.12345767747190864,
+    "benchmark_sharpe": -0.8072332708433078,
+    "benchmark_cumret": -0.15549740541978896,
+    "n_trades": 37,
+    "exposure": 0.4336283185840708
+  },
+  {
+    "period": "Recovery 2023",
+    "n_days": 250,
+    "strategy_sharpe": 1.3775317640758769,
+    "strategy_cumret": 0.17494425071512287,
+    "strategy_mdd": -0.07611992255633708,
+    "benchmark_sharpe": 1.3945894553383789,
+    "benchmark_cumret": 0.24113754529699016,
+    "n_trades": 44,
+    "exposure": 0.484
+  },
+  {
+    "period": "Bull 2024",
+    "n_days": 252,
+    "strategy_sharpe": 0.1539876195722606,
+    "strategy_cumret": 0.05200117663020465,
+    "strategy_mdd": -0.0524112179547214,
+    "benchmark_sharpe": 1.4165861837486196,
+    "benchmark_cumret": 0.23694065376070994,
+    "n_trades": 41,
+    "exposure": 0.3134920634920635
+  },
+  {
+    "period": "Recent 2025-26",
+    "n_days": 280,
+    "strategy_sharpe": 0.08878159735304603,
+    "strategy_cumret": 0.048549722462219336,
+    "strategy_mdd": -0.19031612499672773,
+    "benchmark_sharpe": 0.6096633009444373,
+    "benchmark_cumret": 0.1679837164750957,
+    "n_trades": 26,
+    "exposure": 0.6821428571428572
+  },
+  {
+    "period": "Full Period",
+    "n_days": 1008,
+    "strategy_sharpe": 0.46264354882287123,
+    "strategy_cumret": 0.4633794505902107,
+    "strategy_mdd": -0.19562636969107727,
+    "benchmark_sharpe": 0.43195480956330196,
+    "benchmark_cumret": 0.5142812791058613,
+    "n_trades": 148,
+    "exposure": 0.4851190476190476
+  }
+]

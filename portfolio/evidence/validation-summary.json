@@ -1,0 +1,62 @@
+{
+  "portfolio_review_date": "2026-12-06",
+  "upstream_phase3_commit": "839dfcf16e9dcc1560fd3f485b2898e1ecb98b4c",
+  "scope": "README replacement and portfolio additions only; frozen research files unchanged",
+  "offline_notebook": {
+    "code_cells_executed": 6,
+    "errors": 0,
+    "live_api_requests": 0,
+    "model_training": false
+  },
+  "selected_inherited_unit_tests": {
+    "passed": 129,
+    "skipped": 1,
+    "failed": 0,
+    "skip_note": "Conditional skip in the target-correlation soft-warning override test; correlation did not fall in the required band.",
+    "files": [
+      "test_targets.py",
+      "test_integrity_leakage.py",
+      "test_cv_walk_forward.py",
+      "test_preprocessing.py",
+      "test_strategy_weights.py",
+      "test_strategy_backtest.py",
+      "test_features_c3_technical.py",
+      "test_features_c3_macro.py",
+      "test_features_c3_cross.py"
+    ],
+    "warnings": "7 existing pandas FutureWarnings in technical crossover feature code; no source edits made."
+  },
+  "figure_generation": {
+    "figures": 7,
+    "source": "Committed collection snapshots and already-published result artifacts"
+  },
+  "protected_holdout_pipeline_invoked": false,
+  "original_supplied_artifact_hashes_verified": true,
+  "python_version": "3.12.16",
+  "packages": {
+    "numpy": "1.26.4",
+    "pandas": "2.3.3",
+    "matplotlib": "3.11.2",
+    "pyarrow": "19.0.1",
+    "nbformat": "5.10.4",
+    "ipykernel": "6.29.5",
+    "ipython": "9.19.1",
+    "scikit-learn": "1.4.2",
+    "pytest": "8.4.2"
+  },
+  "portfolio_python_lint": "ruff check passed for portfolio/analysis.py and both portfolio scripts",
+  "portfolio_link_check": "All local links in the new README and portfolio documents resolve",
+  "publication_preflight": {
+    "review_date": "2026-12-07",
+    "local_document_links_checked": 62,
+    "original_source_hashes_verified": true,
+    "materials": {
+      "report_pdf_pages": 38,
+      "poster_pdf_pages": 1,
+      "presentation_pdf_pages": 22,
+      "original_powerpoint_slides": 22
+    },
+    "executed_notebook_error_outputs": 0,
+    "frozen_research_code_modified": false
+  }
+}

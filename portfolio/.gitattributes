@@ -1,0 +1,2 @@
+# Preserve the exact bytes and hashes of the supplied historical CSV snapshots.
+data/SPY*.csv -text

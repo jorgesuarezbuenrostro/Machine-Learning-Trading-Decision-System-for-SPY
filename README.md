@@ -1,130 +1,111 @@
-# Machine Learning Trading Decision System for SPY Using Technical, Macroeconomic, and Sentiment Signals
+# Machine Learning Trading Decision System for SPY
 
-**DAMO-699 Capstone — Graduate Analytics Program**
+**Jorge Suárez · Master of Data Analytics · University of Niagara Falls, Canada**
 
-A fully reproducible, walk-forward-validated, multi-source ML trading decision system for SPY
-using strictly free data sources. This repository implements the full research pipeline from
-data ingestion through final holdout evaluation.
+![From market signals to evidence-based decisions](portfolio/assets/hero.png)
 
-This repository represents the final validation phase of the Capstone project, focusing on long-term robustness assessment and deployment readiness.
+**Shortlisted for presentation from a cohort of 42 capstone poster projects.** The invitation recognized innovation, analytical sophistication, technical rigor, practical relevance and overall quality. [View the invitation](portfolio/assets/shortlist-invitation.png).
 
-## Capstone Evolution Roadmap
+[Case study](portfolio/CASE_STUDY.md) · [My contribution](portfolio/CONTRIBUTIONS.md) · [Executed data notebook](portfolio/notebooks/01_data_collection_and_feature_audit.ipynb) · [Final report](portfolio/materials/final-report.pdf) · [Poster](portfolio/materials/research-poster.pdf) · [Presentation PDF](portfolio/materials/presentation.pdf) · [PowerPoint](portfolio/materials/presentation.pptx)
 
-| Phase | Objective |
-|---------|---------|
-| Phase 1 | Initial proof of concept integrating technical, macroeconomic, and sentiment dimensions |
-| Phase 2 | Feature engineering improvements and enhanced validation |
-| Phase 3 | Long-term robustness assessment and final evaluation ← Current Repository |
+## The decision we set out to improve
 
-## Relationship to Previous Phases
+Could technical, macroeconomic and sentiment information help an investor decide **when to hold SPY and when to reduce exposure**, after accounting for risk, execution timing, costs and uncertainty?
 
-Version 3 represents the final validation stage of the Capstone project.
+We built a research framework that turns market data into candidate signals, evaluates their investment consequences, and applies explicit criteria before promoting a model. **The final recommendation was no live ML deployment under the tested design.** Earlier defensive results did not provide sufficiently reliable evidence for deployment.
 
-Models and insights developed during Phases 1 and 2 were evaluated using an extended historical period and additional robustness tests to determine whether earlier findings generalized across market regimes.
+This is a team research capstone and my portfolio edition. The original implementation, tests and frozen results are preserved in this fork, with credit to all four team members.
 
-This phase focuses on long-term validation rather than model optimization.
+## My contribution
 
-The objective was to determine whether the performance improvements observed in earlier phases remained statistically robust across extended market history and multiple market regimes.
+My work connected the market problem, the data and the practical decision:
 
-## Final Validation Findings
+- **Data collection and feature logic.** Worked extensively on collecting and exploring SPY and cross-asset data, moving averages, volatility indicators and market relationships. The supplied snapshots are now inspectable in an offline audit notebook.
+- **Three-phase research strategy.** Helped shape the progression from exploration to protected validation and extended-history robustness testing.
+- **Practical interpretation.** Explained what the model could be useful for, how defensive behavior differed from reliable outperformance, and what the evidence supported.
+- **Presentations and synthesis.** Contributed to the poster, presentation materials, explanations and revisions that made the technical work understandable to an audience.
 
-Phase 3 evaluated the robustness of the trading decision framework using an extended historical period and additional out-of-sample testing.
-Although earlier phases demonstrated promising tactical performance under certain market conditions, the extended evaluation did not provide sufficient evidence to support production deployment.
+[Contribution details and team attribution →](portfolio/CONTRIBUTIONS.md)
 
-The results suggest that:
+## How the research evolved
 
-- Short-term performance improvements did not consistently generalize across extended long historical periods.
-- Additional data and extended testing periods did not necessarily produce stronger predictive signals.
-- Risk-adjusted performance remained highly dependent on market regime conditions.
-- Robust validation is essential before deploying machine-learning models in financial markets.
+![Three phases with increasingly demanding evidence](portfolio/assets/research-roadmap.png)
 
-The final recommendation was not to deploy the model in its current form and to focus future work on alternative features, longer sentiment histories, and additional market regime analysis.
+| Phase | Question | Evidence and decision |
+|---|---|---|
+| **1 · Explore** | Could combined signals be useful? | Some defensive behavior appeared in selected regimes, with opportunity cost in rising markets. Further investigation warranted. |
+| **2 · Validate** | Would a selected candidate survive a protected holdout? | Lower drawdown, but the confidence interval crossed zero and the holdout random-null threshold was not cleared. Diagnostic evidence only. |
+| **3 · Test robustness** | Would the evidence generalize to an earlier, longer history? | All six ML cells had negative reported ΔSharpe against risk-matched SPY in 45 walk-forward folds. No ML candidate qualified for promotion. |
 
-## Research Question
+Each phase uses its own sample and protocol. The phases are a research progression, rather than a like-for-like performance ranking.
 
-> Does a multi-source ML signal, deployed as a vol-targeted long/cash SPY strategy under
-> realistic transaction costs and walk-forward validation, produce higher out-of-sample Sharpe
-> than vol-targeted buy-and-hold SPY, with the improvement being (a) statistically distinguishable
-> from a turnover-matched random signal and (b) robust across volatility regimes?
+## What the results actually show
 
-**Headline result: Null confirmed.** No ML deployment recommended. All 6 ML cells (LR, RF, LGB
-× technical and technical+macro+regime) produced negative ΔSharpe in walk-forward validation;
-no diagnostic challenger qualified. Phase F3 ran in `benchmark_only_audit` mode. V3 independently
-confirms V2's null result across a fundamentally different training window (2002–2016 vs 2020–2026).
+![Protected holdout evidence and its uncertainty](portfolio/assets/phase2-holdout-evidence.png)
 
-## Phases
+In the Phase 2 protected holdout, the technical Elastic Net Logistic Regression challenger had **−3.61% maximum drawdown**, compared with **−9.28%** for volatility-targeted buy-and-hold. That was a useful defensive observation, but insufficient deployment evidence across only 123 scored daily return observations.
 
-| Phase | Description | Status |
-|-------|-------------|--------|
-| A3 | Foundation: V3 config, ingestion (QQQ, CL=F, ^MOVE via yfinance), cleaning | Complete |
-| B3 | Evaluation: strategy, metrics, nulls, bootstrap (inherited from V2) | Complete |
-| C3 | Features: technical V3 (+MA100 stack, crossover flags), macro (QQQ, WTI, MOVE), regimes | Complete |
-| D3 | Sentiment: DROPPED (inherited V2 D9 rejection — 0% GDELT coverage) | Complete |
-| E3 | Modeling: 45 walk-forward folds, 6 cells evaluated — all negative ΔSharpe, no_ml_deployment | Complete |
-| F3 | Final holdout: benchmark_only_audit — vol-BH Sharpe 0.68, no ML deployment | Complete |
+![Six ML validation cells below the benchmark](portfolio/assets/phase3-validation.png)
 
-## Quick Start
+In Phase 3, **0 of 6 ML cells met the promotion criteria**. The final holdout was therefore a **benchmark-only audit**. No ML model was evaluated on that V3 holdout, and its benchmark results are not ML performance claims.
+
+The reported ΔSharpe values preserve the frozen code's CAGR/volatility performance ratio; the bootstrap uses mean-return Sharpe. The difference between those estimators, the 10 bps ML / 0 bps benchmark cost convention, and the exact sample windows are documented in the [case study](portfolio/CASE_STUDY.md#metric-and-sample-notes). No result has been re-tuned for this portfolio.
+
+## Technical substance
+
+| Layer | Implementation |
+|---|---|
+| Data | SPY OHLCV; volatility, equity, bond and oil-market proxies; FRED rates in the final pipeline; sentiment investigated subject to coverage checks |
+| Feature engineering | Trend levels and gaps, moving-average states and crossovers, Bollinger-band measures, trailing returns, cross-asset interactions and regime variables |
+| Models | Logistic Regression, Random Forest and MLP in the exploratory phase; Elastic Net Logistic Regression, Random Forest and LightGBM in the final validation matrix |
+| Validation | Expanding walk-forward evaluation; time-ordered inner selection; train-only preprocessing; embargo; leakage checks; protected holdout controls |
+| Decision economics | Long/cash SPY exposure, 15% annual volatility target, 1.5× exposure cap, next-open execution and 0/5/10/25 bps cost scenarios |
+| Statistical evidence | Stationary block bootstrap with 10,000 resamples; 5,000 turnover-matched random paths; explicit model-promotion criteria |
+| Final scope | Six ML cells across two feature sets; sentiment excluded from final headline cells after coverage checks |
+
+## Inspect my data workstream
+
+![Coverage of the supplied collection snapshot](portfolio/assets/data-coverage.png)
+
+The [executed notebook](portfolio/notebooks/01_data_collection_and_feature_audit.ipynb) walks through **6,636 SPY dates**, three source snapshots, coverage constraints, feature families and target separation. It keeps 46 exploratory input candidates separate from two forward-outcome columns, and identifies five unavailable outcome rows at the end of the snapshot.
+
+The collection snapshot spans **2000–May 2026**. The executed V3 research window is **2002–2020**, with scored walk-forward tests in **2004–2016**. Those windows serve different purposes.
+
+## Review or reproduce
+
+The portfolio review path is fully offline and uses committed data and published result artifacts. It does not train a model, fetch fresh market data or reopen a protected holdout.
 
 ```bash
-# Install dependencies
-make install
-
-# Run V3 pipeline (ingest must run first)
-python scripts/ingest_raw.py --config v3
-python scripts/build_clean.py --config v3
-python scripts/build_splits.py --config v3
-python scripts/build_features.py --config v3
-python scripts/run_walk_forward_predictions.py --config v3
-python scripts/run_phase_e_backtests.py --config v3
-python scripts/run_winner_selection.py --config v3
-
-# Phase F3 (final holdout — runs exactly once)
-python scripts/run_phase_f3_pre_audit.py
-python scripts/run_phase_f3_freeze.py
-python scripts/run_final_holdout_v3.py        # LOOK-ONCE: cannot re-run
-python scripts/run_final_comparison_v3.py
-python scripts/run_final_sensitivity_v3.py
-python scripts/run_final_regime_analysis_v3.py
-python scripts/render_final_report_v3.py
-
-# Verify any phase or task
-python scripts/verify_phase.py --phase F3
-python scripts/verify_phase.py --task F3-2
+python -m venv .venv
+# macOS / Linux
+source .venv/bin/activate
+# Windows PowerShell: .venv\Scripts\Activate.ps1
+pip install -r portfolio/requirements.txt
+python portfolio/scripts/build_figures.py
+python portfolio/scripts/run_notebook.py
 ```
 
-## Key Results
+For the inherited research implementation, start with [the original engineering README](portfolio/UPSTREAM_README.md), [validation code](src/spy_v2), [tests](tests) and [master decisions](docs/master_decision_log_v3.md). The research holdout routines are look-once procedures and remain frozen. Raw provider snapshots needed for a full historical rebuild are not all distributed in this fork.
 
-| Metric | Phase E3 Walk-Forward (45 folds, 2003–2016) | Holdout (812 days, 2017–2020, benchmark-only) |
-|--------|---------------------------------------------|-----------------------------------------------|
-| ML deployment status | no_ml_deployment | Not evaluated |
-| Best cell ΔSharpe @ 10 bps | −0.59 (H2: RF + technical) | — |
-| Vol-targeted BH Sharpe @ 0 bps | — | 0.68 |
-| Persistence null Sharpe @ 10 bps | — | 1.16 |
-| Any cell meets deployment criteria | No | No |
+## Research communication
 
-## Capstone Lessons Learned
+The original [38-page report](portfolio/materials/final-report.pdf), [poster](portfolio/materials/research-poster.pdf) and [22-slide presentation](portfolio/materials/presentation.pdf) show how we communicated the question, methods and practical implications. The [original PowerPoint](portfolio/materials/presentation.pptx) is also available to download. [Source notes](portfolio/SOURCE_NOTES.md) clarify historical wording and metric labels in those original materials.
 
-The Capstone project provided several important insights regarding the application of machine learning to financial market prediction.
+<details>
+<summary>View the original capstone poster</summary>
 
-Key lessons included:
+Historical submission reproduced as supplied. For the audited sample windows and metric definitions, use the portfolio charts above and the source notes.
 
-* Financial markets remain highly adaptive and difficult to predict consistently across different market regimes.
-* Feature engineering can improve model performance but does not guarantee long-term robustness.
-* Additional data does not necessarily lead to stronger predictive signals.
-* Risk-adjusted performance should be evaluated alongside predictive accuracy.
-* Robust validation and extended out-of-sample testing are essential before considering deployment decisions.
-* Transparent reporting of both positive and negative findings strengthens the credibility of analytical research.
+[![Original capstone research poster](portfolio/assets/research-poster-preview.png)](portfolio/materials/research-poster.pdf)
 
-The project demonstrated the importance of evidence-based decision making when evaluating machine-learning-based trading systems.
+</details>
 
-## Repository Structure
+## Team and provenance
 
-The repository is organized to support reproducible research, including data preparation, feature engineering, model development, validation, and reporting components.
+**Jorge Suarez · Luis Negrete · Jose Ayon · Hiro Bonsol**
 
-## Project Development Approach
+**Supervisor:** William Pourmajidi · DAMO-699-3 · Spring 2026
 
-This Capstone project was developed collaboratively by the project team as part of the Master of Data Analytics program.
+Research developed jointly across [Phase 1](https://github.com/LuisNegreteG/decision-trader-spy), [Phase 2](https://github.com/LuisNegreteG/decision_trader_spy_v2) and [Phase 3](https://github.com/LuisNegreteG/Machine-Learning-Trading-Decision-System-for-SPY). This portfolio edition retains the Phase 3 repository history and adds my contribution narrative, source materials, offline data audit and evidence-based visuals. See [provenance and limitations](portfolio/SOURCE_NOTES.md).
 
-Project design, feature engineering, model selection, validation methodology, interpretation of results, and final conclusions were determined by the researchers based on academic literature, empirical testing, and team discussions.
-
-AI-assisted tools were used as productivity aids for coding support, documentation refinement, and technical troubleshooting. All analytical decisions, research findings, and recommendations remained the responsibility of the project team.
+Academic research; no live trading system or proven deployable alpha is claimed.
